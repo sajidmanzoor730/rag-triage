@@ -3,11 +3,12 @@ import argparse
 import importlib.util
 import json
 import time
+import urllib.request
 from pathlib import Path
 import numpy as np
 from triage.engine import diagnose, evaluate
 
-def run(target):
+def run(target, endpoint=None):
     spec = importlib.util.spec_from_file_location("target_rag", Path(target)/"rag.py")
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
@@ -28,10 +29,16 @@ def run(target):
             trace["error"] = type(exc).__name__
         trace["latency_ms"] = (time.perf_counter()-start)*1000
         traces.append(trace)
+        if endpoint:
+            request = urllib.request.Request(endpoint.rstrip("/") + "/api/incidents", data=json.dumps(trace).encode(), headers={"Content-Type": "application/json"}, method="POST")
+            with urllib.request.urlopen(request, timeout=10) as response:
+                response.read()
         print(json.dumps({"trace": trace, "distances": distances, "findings": diagnose(trace)}))
     print(json.dumps({"metrics": evaluate(traces)}))
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--target", required=True)
-    run(parser.parse_args().target)
+    parser.add_argument("--endpoint", help="Optional local triage API URL")
+    args = parser.parse_args()
+    run(args.target, args.endpoint)

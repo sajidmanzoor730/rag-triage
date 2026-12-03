@@ -30,6 +30,8 @@ python -m src.run
 
 Run tests with `python -m pytest -q`.
 
+Optional semantic evaluation (requires model downloads): `pip install -r requirements-probe.txt` then `python -m src.run --mode semantic`. This mode is not yet benchmarked.
+
 ## How it works
 
 ```mermaid
@@ -54,7 +56,7 @@ The baseline ranks public-document summaries by lexical overlap, checks individu
 
 ## Results
 
-**20/30 correct (66.7%)** on authored documentation-grounded support scenarios. Results were independently reproduced from the Python rules; direct Python evaluation has not been verified.
+**20/30 correct (66.7%)** on authored documentation-grounded support scenarios. The independent reproduction's aggregate result was confirmed by the actual Python runner in [GitHub Actions run #1](https://github.com/sajidmanzoor730/rag-triage/actions/runs/47049153132), which reported 20 correct classifications. The downloadable workflow artifact contains the Python output; committed JSON is the earlier reproduction.
 
 ![Classification results](results/classification.svg)
 
@@ -79,7 +81,7 @@ Small corpus; lexical retrieval and exact sentence matching are limited heuristi
 
 ## Next steps
 
-Integrate and validate semantic entailment and hybrid retrieval, expand held-out evaluation coverage, verify Python results and compare retrieval quality and latency.
+Validate the integrated optional semantic mode, expand held-out evaluation coverage and compare retrieval quality and latency.
 
 ## Operational console
 

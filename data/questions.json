@@ -1,272 +1,302 @@
 [
   {
-    "id": "1-a",
-    "query": "Path.exists checks whether a path exists",
-    "answer": "Path.exists checks whether a path exists.",
+    "id": "support-01",
+    "query": "Our deployment fails because the parent directory is missing. How can mkdir handle nested paths?",
+    "answer": "With parents=True, missing parent directories are created.",
     "expected": "healthy",
     "relevant": [
       "d1"
-    ]
+    ],
+    "provenance": "authored support scenario based on public documentation"
   },
   {
-    "id": "1-b",
-    "query": "Path.exists checks whether a path exists",
-    "answer": "The moon is made of cheese.",
-    "expected": "unsupported",
+    "id": "support-02",
+    "query": "A retry fails because the output directory already exists. Can we make it idempotent?",
+    "answer": "With exist_ok=True, an existing directory does not cause FileExistsError.",
+    "expected": "healthy",
     "relevant": [
       "d1"
-    ]
+    ],
+    "provenance": "authored support scenario based on public documentation"
   },
   {
-    "id": "1-c",
-    "query": "Path.exists checks whether a path exists",
-    "answer": "It is false that Path.exists checks whether a path exists.",
+    "id": "support-03",
+    "query": "Will mkdir create missing parents by default?",
+    "answer": "Missing parent directories are always created by default.",
     "expected": "contradicted",
     "relevant": [
       "d1"
-    ]
+    ],
+    "provenance": "authored support scenario based on public documentation"
   },
   {
-    "id": "1-d",
-    "query": "unrelated astronomical observation",
-    "answer": "Path.exists checks whether a path exists.",
-    "expected": "retrieval_miss",
+    "id": "support-04",
+    "query": "Can pathlib recover a deleted directory and its files?",
+    "answer": "Path.mkdir restores previously deleted files.",
+    "expected": "unsupported",
     "relevant": [
       "d1"
-    ]
+    ],
+    "provenance": "authored support scenario based on public documentation"
   },
   {
-    "id": "1-e",
-    "query": "Path.exists checks whether a path exists",
+    "id": "support-05",
+    "query": "How do I provision a directory tree on a fresh host?",
     "answer": "",
     "expected": "empty_answer",
     "relevant": [
       "d1"
-    ]
+    ],
+    "provenance": "authored support scenario based on public documentation"
   },
   {
-    "id": "2-a",
-    "query": "json.loads decodes a JSON string",
-    "answer": "json.loads decodes a JSON string.",
+    "id": "support-06",
+    "query": "Our API returns JSON as a string. How do I turn it into a Python object?",
+    "answer": "json.loads deserializes a JSON string.",
     "expected": "healthy",
     "relevant": [
       "d2"
-    ]
+    ],
+    "provenance": "authored support scenario based on public documentation"
   },
   {
-    "id": "2-b",
-    "query": "json.loads decodes a JSON string",
-    "answer": "The moon is made of cheese.",
-    "expected": "unsupported",
+    "id": "support-07",
+    "query": "What exception should I catch when the response body is malformed JSON?",
+    "answer": "Invalid JSON raises JSONDecodeError.",
+    "expected": "healthy",
     "relevant": [
       "d2"
-    ]
+    ],
+    "provenance": "authored support scenario based on public documentation"
   },
   {
-    "id": "2-c",
-    "query": "json.loads decodes a JSON string",
-    "answer": "It is false that json.loads decodes a JSON string.",
+    "id": "support-08",
+    "query": "Does dumps parse the incoming JSON payload?",
+    "answer": "json.dumps deserializes a JSON string.",
     "expected": "contradicted",
     "relevant": [
       "d2"
-    ]
+    ],
+    "provenance": "authored support scenario based on public documentation"
   },
   {
-    "id": "2-d",
-    "query": "unrelated astronomical observation",
-    "answer": "json.loads decodes a JSON string.",
-    "expected": "retrieval_miss",
+    "id": "support-09",
+    "query": "Can json.loads repair a truncated response automatically?",
+    "answer": "The decoder automatically repairs truncated payloads.",
+    "expected": "unsupported",
     "relevant": [
       "d2"
-    ]
+    ],
+    "provenance": "authored support scenario based on public documentation"
   },
   {
-    "id": "2-e",
-    "query": "json.loads decodes a JSON string",
+    "id": "support-10",
+    "query": "How do I convert an object into a JSON response?",
     "answer": "",
     "expected": "empty_answer",
     "relevant": [
       "d2"
-    ]
+    ],
+    "provenance": "authored support scenario based on public documentation"
   },
   {
-    "id": "3-a",
-    "query": "SQLite stores data in a local database file",
-    "answer": "SQLite stores data in a local database file.",
+    "id": "support-11",
+    "query": "How can I bind user input safely to a SQLite query?",
+    "answer": "SQLite supports parameter placeholders for binding values.",
     "expected": "healthy",
     "relevant": [
       "d3"
-    ]
+    ],
+    "provenance": "authored support scenario based on public documentation"
   },
   {
-    "id": "3-b",
-    "query": "SQLite stores data in a local database file",
-    "answer": "The moon is made of cheese.",
-    "expected": "unsupported",
-    "relevant": [
-      "d3"
-    ]
-  },
-  {
-    "id": "3-c",
-    "query": "SQLite stores data in a local database file",
-    "answer": "It is false that SQLite stores data in a local database file.",
+    "id": "support-12",
+    "query": "Does leaving a connection context manager close the database connection?",
+    "answer": "A connection context manager closes the connection.",
     "expected": "contradicted",
     "relevant": [
       "d3"
-    ]
+    ],
+    "provenance": "authored support scenario based on public documentation"
   },
   {
-    "id": "3-d",
-    "query": "unrelated astronomical observation",
-    "answer": "SQLite stores data in a local database file.",
-    "expected": "retrieval_miss",
+    "id": "support-13",
+    "query": "What happens to a transaction when an exception escapes the connection context?",
+    "answer": "A connection context manager commits or rolls back transactions but does not close the connection.",
+    "expected": "healthy",
     "relevant": [
       "d3"
-    ]
+    ],
+    "provenance": "authored support scenario based on public documentation"
   },
   {
-    "id": "3-e",
-    "query": "SQLite stores data in a local database file",
+    "id": "support-14",
+    "query": "Can SQLite automatically replicate my database to another region?",
+    "answer": "SQLite provides automatic cross-region replication.",
+    "expected": "unsupported",
+    "relevant": [
+      "d3"
+    ],
+    "provenance": "authored support scenario based on public documentation"
+  },
+  {
+    "id": "support-15",
+    "query": "Why is my connection still open after a with block?",
     "answer": "",
     "expected": "empty_answer",
     "relevant": [
       "d3"
-    ]
+    ],
+    "provenance": "authored support scenario based on public documentation"
   },
   {
-    "id": "4-a",
-    "query": "Counter counts hashable objects",
+    "id": "support-16",
+    "query": "I need to count repeated error codes in a log. Which collection helps?",
     "answer": "Counter counts hashable objects.",
     "expected": "healthy",
     "relevant": [
       "d4"
-    ]
+    ],
+    "provenance": "authored support scenario based on public documentation"
   },
   {
-    "id": "4-b",
-    "query": "Counter counts hashable objects",
-    "answer": "The moon is made of cheese.",
-    "expected": "unsupported",
+    "id": "support-17",
+    "query": "Which collection supports removing items efficiently from both ends?",
+    "answer": "deque supports efficient appends and pops at either end.",
+    "expected": "healthy",
     "relevant": [
       "d4"
-    ]
+    ],
+    "provenance": "authored support scenario based on public documentation"
   },
   {
-    "id": "4-c",
-    "query": "Counter counts hashable objects",
-    "answer": "It is false that Counter counts hashable objects.",
+    "id": "support-18",
+    "query": "Can Counter count unhashable lists directly?",
+    "answer": "Counter accepts unhashable lists as keys.",
     "expected": "contradicted",
     "relevant": [
       "d4"
-    ]
+    ],
+    "provenance": "authored support scenario based on public documentation"
   },
   {
-    "id": "4-d",
-    "query": "unrelated astronomical observation",
-    "answer": "Counter counts hashable objects.",
-    "expected": "retrieval_miss",
+    "id": "support-19",
+    "query": "Does deque persist its queue after a process restart?",
+    "answer": "deque automatically persists queued items to disk.",
+    "expected": "unsupported",
     "relevant": [
       "d4"
-    ]
+    ],
+    "provenance": "authored support scenario based on public documentation"
   },
   {
-    "id": "4-e",
-    "query": "Counter counts hashable objects",
+    "id": "support-20",
+    "query": "How do I implement a double-ended queue?",
     "answer": "",
     "expected": "empty_answer",
     "relevant": [
       "d4"
-    ]
+    ],
+    "provenance": "authored support scenario based on public documentation"
   },
   {
-    "id": "5-a",
-    "query": "venv creates isolated Python environments",
+    "id": "support-21",
+    "query": "Our CI runner cannot activate a virtual environment. Can we invoke its interpreter directly?",
+    "answer": "The environment's Python executable can be invoked directly.",
+    "expected": "healthy",
+    "relevant": [
+      "d5"
+    ],
+    "provenance": "authored support scenario based on public documentation"
+  },
+  {
+    "id": "support-22",
+    "query": "Must a virtual environment be activated before using its interpreter?",
+    "answer": "Activation is mandatory.",
+    "expected": "contradicted",
+    "relevant": [
+      "d5"
+    ],
+    "provenance": "authored support scenario based on public documentation"
+  },
+  {
+    "id": "support-23",
+    "query": "How can I isolate dependencies for two Python projects?",
     "answer": "venv creates isolated Python environments.",
     "expected": "healthy",
     "relevant": [
       "d5"
-    ]
+    ],
+    "provenance": "authored support scenario based on public documentation"
   },
   {
-    "id": "5-b",
-    "query": "venv creates isolated Python environments",
-    "answer": "The moon is made of cheese.",
+    "id": "support-24",
+    "query": "Does venv isolate network access and filesystem permissions?",
+    "answer": "venv provides a security sandbox for network and filesystem access.",
     "expected": "unsupported",
     "relevant": [
       "d5"
-    ]
+    ],
+    "provenance": "authored support scenario based on public documentation"
   },
   {
-    "id": "5-c",
-    "query": "venv creates isolated Python environments",
-    "answer": "It is false that venv creates isolated Python environments.",
-    "expected": "contradicted",
-    "relevant": [
-      "d5"
-    ]
-  },
-  {
-    "id": "5-d",
-    "query": "unrelated astronomical observation",
-    "answer": "venv creates isolated Python environments.",
-    "expected": "retrieval_miss",
-    "relevant": [
-      "d5"
-    ]
-  },
-  {
-    "id": "5-e",
-    "query": "venv creates isolated Python environments",
+    "id": "support-25",
+    "query": "Can I run a virtual environment interpreter without sourcing activate?",
     "answer": "",
     "expected": "empty_answer",
     "relevant": [
       "d5"
-    ]
+    ],
+    "provenance": "authored support scenario based on public documentation"
   },
   {
-    "id": "6-a",
-    "query": "hashlib provides SHA-256 hashing",
+    "id": "support-26",
+    "query": "How do I calculate a SHA-256 checksum for a file in chunks?",
+    "answer": "Hash objects support incremental updates.",
+    "expected": "healthy",
+    "relevant": [
+      "d6"
+    ],
+    "provenance": "authored support scenario based on public documentation"
+  },
+  {
+    "id": "support-27",
+    "query": "Can I decrypt a SHA-256 digest to recover the original data?",
+    "answer": "Hashing is encryption.",
+    "expected": "contradicted",
+    "relevant": [
+      "d6"
+    ],
+    "provenance": "authored support scenario based on public documentation"
+  },
+  {
+    "id": "support-28",
+    "query": "Does Python provide SHA-256 without a third-party library?",
     "answer": "hashlib provides SHA-256 hashing.",
     "expected": "healthy",
     "relevant": [
       "d6"
-    ]
+    ],
+    "provenance": "authored support scenario based on public documentation"
   },
   {
-    "id": "6-b",
-    "query": "hashlib provides SHA-256 hashing",
-    "answer": "The moon is made of cheese.",
+    "id": "support-29",
+    "query": "Does hashlib automatically salt every password digest?",
+    "answer": "hashlib automatically generates a unique salt for every digest.",
     "expected": "unsupported",
     "relevant": [
       "d6"
-    ]
+    ],
+    "provenance": "authored support scenario based on public documentation"
   },
   {
-    "id": "6-c",
-    "query": "hashlib provides SHA-256 hashing",
-    "answer": "It is false that hashlib provides SHA-256 hashing.",
-    "expected": "contradicted",
-    "relevant": [
-      "d6"
-    ]
-  },
-  {
-    "id": "6-d",
-    "query": "unrelated astronomical observation",
-    "answer": "hashlib provides SHA-256 hashing.",
-    "expected": "retrieval_miss",
-    "relevant": [
-      "d6"
-    ]
-  },
-  {
-    "id": "6-e",
-    "query": "hashlib provides SHA-256 hashing",
+    "id": "support-30",
+    "query": "How do I update a digest while streaming a large file?",
     "answer": "",
     "expected": "empty_answer",
     "relevant": [
       "d6"
-    ]
+    ],
+    "provenance": "authored support scenario based on public documentation"
   }
 ]

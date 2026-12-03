@@ -1,0 +1,1186 @@
+[
+  {
+    "id": "support-01",
+    "query": "Our deployment fails because the parent directory is missing. How can mkdir handle nested paths?",
+    "answer": "With parents=True, missing parent directories are created.",
+    "expected": "healthy",
+    "relevant": [
+      "d1"
+    ],
+    "provenance": "authored support scenario based on public documentation",
+    "chunks": [
+      {
+        "id": "d1",
+        "source": "https://docs.python.org/3/library/pathlib.html",
+        "text": "Path.mkdir creates a directory. With parents=True, missing parent directories are created. With exist_ok=True, an existing directory does not cause FileExistsError.",
+        "score": 0.03278688524590164
+      },
+      {
+        "id": "d5",
+        "source": "https://docs.python.org/3/library/venv.html",
+        "text": "venv creates isolated Python environments. Activation is optional. The environment's Python executable can be invoked directly.",
+        "score": 0.03225806451612903
+      },
+      {
+        "id": "d3",
+        "source": "https://docs.python.org/3/library/sqlite3.html",
+        "text": "SQLite supports parameter placeholders for binding values. A connection context manager commits or rolls back transactions but does not close the connection.",
+        "score": 0.03149801587301587
+      }
+    ],
+    "verdicts": [
+      {
+        "sentence": "With parents=True, missing parent directories are created.",
+        "verdict": "unsupported",
+        "source": null
+      }
+    ],
+    "predicted": "unsupported",
+    "reason": "Claim not verified by retrieved evidence",
+    "fix": "Abstain or retrieve stronger evidence."
+  },
+  {
+    "id": "support-02",
+    "query": "A retry fails because the output directory already exists. Can we make it idempotent?",
+    "answer": "With exist_ok=True, an existing directory does not cause FileExistsError.",
+    "expected": "healthy",
+    "relevant": [
+      "d1"
+    ],
+    "provenance": "authored support scenario based on public documentation",
+    "chunks": [
+      {
+        "id": "d1",
+        "source": "https://docs.python.org/3/library/pathlib.html",
+        "text": "Path.mkdir creates a directory. With parents=True, missing parent directories are created. With exist_ok=True, an existing directory does not cause FileExistsError.",
+        "score": 0.03278688524590164
+      },
+      {
+        "id": "d3",
+        "source": "https://docs.python.org/3/library/sqlite3.html",
+        "text": "SQLite supports parameter placeholders for binding values. A connection context manager commits or rolls back transactions but does not close the connection.",
+        "score": 0.03200204813108039
+      },
+      {
+        "id": "d5",
+        "source": "https://docs.python.org/3/library/venv.html",
+        "text": "venv creates isolated Python environments. Activation is optional. The environment's Python executable can be invoked directly.",
+        "score": 0.03149801587301587
+      }
+    ],
+    "verdicts": [
+      {
+        "sentence": "With exist_ok=True, an existing directory does not cause FileExistsError.",
+        "verdict": "unsupported",
+        "source": null
+      }
+    ],
+    "predicted": "unsupported",
+    "reason": "Claim not verified by retrieved evidence",
+    "fix": "Abstain or retrieve stronger evidence."
+  },
+  {
+    "id": "support-03",
+    "query": "Will mkdir create missing parents by default?",
+    "answer": "Missing parent directories are always created by default.",
+    "expected": "contradicted",
+    "relevant": [
+      "d1"
+    ],
+    "provenance": "authored support scenario based on public documentation",
+    "chunks": [
+      {
+        "id": "d1",
+        "source": "https://docs.python.org/3/library/pathlib.html",
+        "text": "Path.mkdir creates a directory. With parents=True, missing parent directories are created. With exist_ok=True, an existing directory does not cause FileExistsError.",
+        "score": 0.03278688524590164
+      },
+      {
+        "id": "d5",
+        "source": "https://docs.python.org/3/library/venv.html",
+        "text": "venv creates isolated Python environments. Activation is optional. The environment's Python executable can be invoked directly.",
+        "score": 0.016129032258064516
+      },
+      {
+        "id": "d3",
+        "source": "https://docs.python.org/3/library/sqlite3.html",
+        "text": "SQLite supports parameter placeholders for binding values. A connection context manager commits or rolls back transactions but does not close the connection.",
+        "score": 0.015873015873015872
+      }
+    ],
+    "verdicts": [
+      {
+        "sentence": "Missing parent directories are always created by default.",
+        "verdict": "unsupported",
+        "source": null
+      }
+    ],
+    "predicted": "unsupported",
+    "reason": "Claim not verified by retrieved evidence",
+    "fix": "Abstain or retrieve stronger evidence."
+  },
+  {
+    "id": "support-04",
+    "query": "Can pathlib recover a deleted directory and its files?",
+    "answer": "Path.mkdir restores previously deleted files.",
+    "expected": "unsupported",
+    "relevant": [
+      "d1"
+    ],
+    "provenance": "authored support scenario based on public documentation",
+    "chunks": [
+      {
+        "id": "d1",
+        "source": "https://docs.python.org/3/library/pathlib.html",
+        "text": "Path.mkdir creates a directory. With parents=True, missing parent directories are created. With exist_ok=True, an existing directory does not cause FileExistsError.",
+        "score": 0.03278688524590164
+      },
+      {
+        "id": "d3",
+        "source": "https://docs.python.org/3/library/sqlite3.html",
+        "text": "SQLite supports parameter placeholders for binding values. A connection context manager commits or rolls back transactions but does not close the connection.",
+        "score": 0.031746031746031744
+      },
+      {
+        "id": "d2",
+        "source": "https://docs.python.org/3/library/json.html",
+        "text": "json.loads deserializes a JSON string. json.dumps serializes a Python object to a JSON string. Invalid JSON raises JSONDecodeError.",
+        "score": 0.0315136476426799
+      }
+    ],
+    "verdicts": [
+      {
+        "sentence": "Path.mkdir restores previously deleted files.",
+        "verdict": "contradicted",
+        "source": "d3",
+        "confidence": 0.8665167093276978
+      }
+    ],
+    "predicted": "contradicted",
+    "reason": "Answer negates evidence",
+    "fix": "Regenerate using evidence."
+  },
+  {
+    "id": "support-05",
+    "query": "How do I provision a directory tree on a fresh host?",
+    "answer": "",
+    "expected": "empty_answer",
+    "relevant": [
+      "d1"
+    ],
+    "provenance": "authored support scenario based on public documentation",
+    "chunks": [
+      {
+        "id": "d1",
+        "source": "https://docs.python.org/3/library/pathlib.html",
+        "text": "Path.mkdir creates a directory. With parents=True, missing parent directories are created. With exist_ok=True, an existing directory does not cause FileExistsError.",
+        "score": 0.03278688524590164
+      },
+      {
+        "id": "d2",
+        "source": "https://docs.python.org/3/library/json.html",
+        "text": "json.loads deserializes a JSON string. json.dumps serializes a Python object to a JSON string. Invalid JSON raises JSONDecodeError.",
+        "score": 0.0315136476426799
+      },
+      {
+        "id": "d3",
+        "source": "https://docs.python.org/3/library/sqlite3.html",
+        "text": "SQLite supports parameter placeholders for binding values. A connection context manager commits or rolls back transactions but does not close the connection.",
+        "score": 0.03149801587301587
+      }
+    ],
+    "verdicts": [],
+    "predicted": "empty_answer",
+    "reason": "No answer sentences",
+    "fix": "Inspect generation output."
+  },
+  {
+    "id": "support-06",
+    "query": "Our API returns JSON as a string. How do I turn it into a Python object?",
+    "answer": "json.loads deserializes a JSON string.",
+    "expected": "healthy",
+    "relevant": [
+      "d2"
+    ],
+    "provenance": "authored support scenario based on public documentation",
+    "chunks": [
+      {
+        "id": "d2",
+        "source": "https://docs.python.org/3/library/json.html",
+        "text": "json.loads deserializes a JSON string. json.dumps serializes a Python object to a JSON string. Invalid JSON raises JSONDecodeError.",
+        "score": 0.03278688524590164
+      },
+      {
+        "id": "d1",
+        "source": "https://docs.python.org/3/library/pathlib.html",
+        "text": "Path.mkdir creates a directory. With parents=True, missing parent directories are created. With exist_ok=True, an existing directory does not cause FileExistsError.",
+        "score": 0.031754032258064516
+      },
+      {
+        "id": "d5",
+        "source": "https://docs.python.org/3/library/venv.html",
+        "text": "venv creates isolated Python environments. Activation is optional. The environment's Python executable can be invoked directly.",
+        "score": 0.031754032258064516
+      }
+    ],
+    "verdicts": [
+      {
+        "sentence": "json.loads deserializes a JSON string.",
+        "verdict": "contradicted",
+        "source": "d1",
+        "confidence": 0.9978748559951782
+      }
+    ],
+    "predicted": "contradicted",
+    "reason": "Answer negates evidence",
+    "fix": "Regenerate using evidence."
+  },
+  {
+    "id": "support-07",
+    "query": "What exception should I catch when the response body is malformed JSON?",
+    "answer": "Invalid JSON raises JSONDecodeError.",
+    "expected": "healthy",
+    "relevant": [
+      "d2"
+    ],
+    "provenance": "authored support scenario based on public documentation",
+    "chunks": [
+      {
+        "id": "d2",
+        "source": "https://docs.python.org/3/library/json.html",
+        "text": "json.loads deserializes a JSON string. json.dumps serializes a Python object to a JSON string. Invalid JSON raises JSONDecodeError.",
+        "score": 0.03252247488101534
+      },
+      {
+        "id": "d5",
+        "source": "https://docs.python.org/3/library/venv.html",
+        "text": "venv creates isolated Python environments. Activation is optional. The environment's Python executable can be invoked directly.",
+        "score": 0.031544957774465976
+      },
+      {
+        "id": "d3",
+        "source": "https://docs.python.org/3/library/sqlite3.html",
+        "text": "SQLite supports parameter placeholders for binding values. A connection context manager commits or rolls back transactions but does not close the connection.",
+        "score": 0.03149801587301587
+      }
+    ],
+    "verdicts": [
+      {
+        "sentence": "Invalid JSON raises JSONDecodeError.",
+        "verdict": "supported",
+        "source": "d2",
+        "confidence": 0.988750159740448
+      }
+    ],
+    "predicted": "healthy",
+    "reason": "All claims match evidence",
+    "fix": "No remediation required."
+  },
+  {
+    "id": "support-08",
+    "query": "Does dumps parse the incoming JSON payload?",
+    "answer": "json.dumps deserializes a JSON string.",
+    "expected": "contradicted",
+    "relevant": [
+      "d2"
+    ],
+    "provenance": "authored support scenario based on public documentation",
+    "chunks": [
+      {
+        "id": "d2",
+        "source": "https://docs.python.org/3/library/json.html",
+        "text": "json.loads deserializes a JSON string. json.dumps serializes a Python object to a JSON string. Invalid JSON raises JSONDecodeError.",
+        "score": 0.03278688524590164
+      },
+      {
+        "id": "d3",
+        "source": "https://docs.python.org/3/library/sqlite3.html",
+        "text": "SQLite supports parameter placeholders for binding values. A connection context manager commits or rolls back transactions but does not close the connection.",
+        "score": 0.031754032258064516
+      },
+      {
+        "id": "d1",
+        "source": "https://docs.python.org/3/library/pathlib.html",
+        "text": "Path.mkdir creates a directory. With parents=True, missing parent directories are created. With exist_ok=True, an existing directory does not cause FileExistsError.",
+        "score": 0.031024531024531024
+      }
+    ],
+    "verdicts": [
+      {
+        "sentence": "json.dumps deserializes a JSON string.",
+        "verdict": "contradicted",
+        "source": "d3",
+        "confidence": 0.9985174536705017
+      }
+    ],
+    "predicted": "contradicted",
+    "reason": "Answer negates evidence",
+    "fix": "Regenerate using evidence."
+  },
+  {
+    "id": "support-09",
+    "query": "Can json.loads repair a truncated response automatically?",
+    "answer": "The decoder automatically repairs truncated payloads.",
+    "expected": "unsupported",
+    "relevant": [
+      "d2"
+    ],
+    "provenance": "authored support scenario based on public documentation",
+    "chunks": [
+      {
+        "id": "d2",
+        "source": "https://docs.python.org/3/library/json.html",
+        "text": "json.loads deserializes a JSON string. json.dumps serializes a Python object to a JSON string. Invalid JSON raises JSONDecodeError.",
+        "score": 0.03278688524590164
+      },
+      {
+        "id": "d3",
+        "source": "https://docs.python.org/3/library/sqlite3.html",
+        "text": "SQLite supports parameter placeholders for binding values. A connection context manager commits or rolls back transactions but does not close the connection.",
+        "score": 0.031746031746031744
+      },
+      {
+        "id": "d1",
+        "source": "https://docs.python.org/3/library/pathlib.html",
+        "text": "Path.mkdir creates a directory. With parents=True, missing parent directories are created. With exist_ok=True, an existing directory does not cause FileExistsError.",
+        "score": 0.0315136476426799
+      }
+    ],
+    "verdicts": [
+      {
+        "sentence": "The decoder automatically repairs truncated payloads.",
+        "verdict": "contradicted",
+        "source": "d3",
+        "confidence": 0.9889862537384033
+      }
+    ],
+    "predicted": "contradicted",
+    "reason": "Answer negates evidence",
+    "fix": "Regenerate using evidence."
+  },
+  {
+    "id": "support-10",
+    "query": "How do I convert an object into a JSON response?",
+    "answer": "",
+    "expected": "empty_answer",
+    "relevant": [
+      "d2"
+    ],
+    "provenance": "authored support scenario based on public documentation",
+    "chunks": [
+      {
+        "id": "d2",
+        "source": "https://docs.python.org/3/library/json.html",
+        "text": "json.loads deserializes a JSON string. json.dumps serializes a Python object to a JSON string. Invalid JSON raises JSONDecodeError.",
+        "score": 0.03278688524590164
+      },
+      {
+        "id": "d1",
+        "source": "https://docs.python.org/3/library/pathlib.html",
+        "text": "Path.mkdir creates a directory. With parents=True, missing parent directories are created. With exist_ok=True, an existing directory does not cause FileExistsError.",
+        "score": 0.031754032258064516
+      },
+      {
+        "id": "d3",
+        "source": "https://docs.python.org/3/library/sqlite3.html",
+        "text": "SQLite supports parameter placeholders for binding values. A connection context manager commits or rolls back transactions but does not close the connection.",
+        "score": 0.031024531024531024
+      }
+    ],
+    "verdicts": [],
+    "predicted": "empty_answer",
+    "reason": "No answer sentences",
+    "fix": "Inspect generation output."
+  },
+  {
+    "id": "support-11",
+    "query": "How can I bind user input safely to a SQLite query?",
+    "answer": "SQLite supports parameter placeholders for binding values.",
+    "expected": "healthy",
+    "relevant": [
+      "d3"
+    ],
+    "provenance": "authored support scenario based on public documentation",
+    "chunks": [
+      {
+        "id": "d3",
+        "source": "https://docs.python.org/3/library/sqlite3.html",
+        "text": "SQLite supports parameter placeholders for binding values. A connection context manager commits or rolls back transactions but does not close the connection.",
+        "score": 0.03252247488101534
+      },
+      {
+        "id": "d2",
+        "source": "https://docs.python.org/3/library/json.html",
+        "text": "json.loads deserializes a JSON string. json.dumps serializes a Python object to a JSON string. Invalid JSON raises JSONDecodeError.",
+        "score": 0.03177805800756621
+      },
+      {
+        "id": "d1",
+        "source": "https://docs.python.org/3/library/pathlib.html",
+        "text": "Path.mkdir creates a directory. With parents=True, missing parent directories are created. With exist_ok=True, an existing directory does not cause FileExistsError.",
+        "score": 0.03149801587301587
+      }
+    ],
+    "verdicts": [
+      {
+        "sentence": "SQLite supports parameter placeholders for binding values.",
+        "verdict": "supported",
+        "source": "d3",
+        "confidence": 0.9926706552505493
+      }
+    ],
+    "predicted": "healthy",
+    "reason": "All claims match evidence",
+    "fix": "No remediation required."
+  },
+  {
+    "id": "support-12",
+    "query": "Does leaving a connection context manager close the database connection?",
+    "answer": "A connection context manager closes the connection.",
+    "expected": "contradicted",
+    "relevant": [
+      "d3"
+    ],
+    "provenance": "authored support scenario based on public documentation",
+    "chunks": [
+      {
+        "id": "d3",
+        "source": "https://docs.python.org/3/library/sqlite3.html",
+        "text": "SQLite supports parameter placeholders for binding values. A connection context manager commits or rolls back transactions but does not close the connection.",
+        "score": 0.03278688524590164
+      },
+      {
+        "id": "d5",
+        "source": "https://docs.python.org/3/library/venv.html",
+        "text": "venv creates isolated Python environments. Activation is optional. The environment's Python executable can be invoked directly.",
+        "score": 0.031754032258064516
+      },
+      {
+        "id": "d1",
+        "source": "https://docs.python.org/3/library/pathlib.html",
+        "text": "Path.mkdir creates a directory. With parents=True, missing parent directories are created. With exist_ok=True, an existing directory does not cause FileExistsError.",
+        "score": 0.0315136476426799
+      }
+    ],
+    "verdicts": [
+      {
+        "sentence": "A connection context manager closes the connection.",
+        "verdict": "contradicted",
+        "source": "d3",
+        "confidence": 0.9989861845970154
+      }
+    ],
+    "predicted": "contradicted",
+    "reason": "Answer negates evidence",
+    "fix": "Regenerate using evidence."
+  },
+  {
+    "id": "support-13",
+    "query": "What happens to a transaction when an exception escapes the connection context?",
+    "answer": "A connection context manager commits or rolls back transactions but does not close the connection.",
+    "expected": "healthy",
+    "relevant": [
+      "d3"
+    ],
+    "provenance": "authored support scenario based on public documentation",
+    "chunks": [
+      {
+        "id": "d3",
+        "source": "https://docs.python.org/3/library/sqlite3.html",
+        "text": "SQLite supports parameter placeholders for binding values. A connection context manager commits or rolls back transactions but does not close the connection.",
+        "score": 0.03278688524590164
+      },
+      {
+        "id": "d1",
+        "source": "https://docs.python.org/3/library/pathlib.html",
+        "text": "Path.mkdir creates a directory. With parents=True, missing parent directories are created. With exist_ok=True, an existing directory does not cause FileExistsError.",
+        "score": 0.03200204813108039
+      },
+      {
+        "id": "d2",
+        "source": "https://docs.python.org/3/library/json.html",
+        "text": "json.loads deserializes a JSON string. json.dumps serializes a Python object to a JSON string. Invalid JSON raises JSONDecodeError.",
+        "score": 0.03200204813108039
+      }
+    ],
+    "verdicts": [
+      {
+        "sentence": "A connection context manager commits or rolls back transactions but does not close the connection.",
+        "verdict": "supported",
+        "source": "d3",
+        "confidence": 0.9902355074882507
+      }
+    ],
+    "predicted": "healthy",
+    "reason": "All claims match evidence",
+    "fix": "No remediation required."
+  },
+  {
+    "id": "support-14",
+    "query": "Can SQLite automatically replicate my database to another region?",
+    "answer": "SQLite provides automatic cross-region replication.",
+    "expected": "unsupported",
+    "relevant": [
+      "d3"
+    ],
+    "provenance": "authored support scenario based on public documentation",
+    "chunks": [
+      {
+        "id": "d3",
+        "source": "https://docs.python.org/3/library/sqlite3.html",
+        "text": "SQLite supports parameter placeholders for binding values. A connection context manager commits or rolls back transactions but does not close the connection.",
+        "score": 0.03252247488101534
+      },
+      {
+        "id": "d2",
+        "source": "https://docs.python.org/3/library/json.html",
+        "text": "json.loads deserializes a JSON string. json.dumps serializes a Python object to a JSON string. Invalid JSON raises JSONDecodeError.",
+        "score": 0.031544957774465976
+      },
+      {
+        "id": "d5",
+        "source": "https://docs.python.org/3/library/venv.html",
+        "text": "venv creates isolated Python environments. Activation is optional. The environment's Python executable can be invoked directly.",
+        "score": 0.03149801587301587
+      }
+    ],
+    "verdicts": [
+      {
+        "sentence": "SQLite provides automatic cross-region replication.",
+        "verdict": "contradicted",
+        "source": "d5",
+        "confidence": 0.9934344291687012
+      }
+    ],
+    "predicted": "contradicted",
+    "reason": "Answer negates evidence",
+    "fix": "Regenerate using evidence."
+  },
+  {
+    "id": "support-15",
+    "query": "Why is my connection still open after a with block?",
+    "answer": "",
+    "expected": "empty_answer",
+    "relevant": [
+      "d3"
+    ],
+    "provenance": "authored support scenario based on public documentation",
+    "chunks": [
+      {
+        "id": "d3",
+        "source": "https://docs.python.org/3/library/sqlite3.html",
+        "text": "SQLite supports parameter placeholders for binding values. A connection context manager commits or rolls back transactions but does not close the connection.",
+        "score": 0.03252247488101534
+      },
+      {
+        "id": "d1",
+        "source": "https://docs.python.org/3/library/pathlib.html",
+        "text": "Path.mkdir creates a directory. With parents=True, missing parent directories are created. With exist_ok=True, an existing directory does not cause FileExistsError.",
+        "score": 0.032266458495966696
+      },
+      {
+        "id": "d2",
+        "source": "https://docs.python.org/3/library/json.html",
+        "text": "json.loads deserializes a JSON string. json.dumps serializes a Python object to a JSON string. Invalid JSON raises JSONDecodeError.",
+        "score": 0.03200204813108039
+      }
+    ],
+    "verdicts": [],
+    "predicted": "empty_answer",
+    "reason": "No answer sentences",
+    "fix": "Inspect generation output."
+  },
+  {
+    "id": "support-16",
+    "query": "I need to count repeated error codes in a log. Which collection helps?",
+    "answer": "Counter counts hashable objects.",
+    "expected": "healthy",
+    "relevant": [
+      "d4"
+    ],
+    "provenance": "authored support scenario based on public documentation",
+    "chunks": [
+      {
+        "id": "d2",
+        "source": "https://docs.python.org/3/library/json.html",
+        "text": "json.loads deserializes a JSON string. json.dumps serializes a Python object to a JSON string. Invalid JSON raises JSONDecodeError.",
+        "score": 0.03252247488101534
+      },
+      {
+        "id": "d1",
+        "source": "https://docs.python.org/3/library/pathlib.html",
+        "text": "Path.mkdir creates a directory. With parents=True, missing parent directories are created. With exist_ok=True, an existing directory does not cause FileExistsError.",
+        "score": 0.03200204813108039
+      },
+      {
+        "id": "d3",
+        "source": "https://docs.python.org/3/library/sqlite3.html",
+        "text": "SQLite supports parameter placeholders for binding values. A connection context manager commits or rolls back transactions but does not close the connection.",
+        "score": 0.03149801587301587
+      }
+    ],
+    "verdicts": [
+      {
+        "sentence": "Counter counts hashable objects.",
+        "verdict": "contradicted",
+        "source": "d3",
+        "confidence": 0.996950089931488
+      }
+    ],
+    "predicted": "retrieval_miss",
+    "reason": "Relevant evidence absent",
+    "fix": "Improve retrieval or corpus coverage."
+  },
+  {
+    "id": "support-17",
+    "query": "Which collection supports removing items efficiently from both ends?",
+    "answer": "deque supports efficient appends and pops at either end.",
+    "expected": "healthy",
+    "relevant": [
+      "d4"
+    ],
+    "provenance": "authored support scenario based on public documentation",
+    "chunks": [
+      {
+        "id": "d3",
+        "source": "https://docs.python.org/3/library/sqlite3.html",
+        "text": "SQLite supports parameter placeholders for binding values. A connection context manager commits or rolls back transactions but does not close the connection.",
+        "score": 0.03252247488101534
+      },
+      {
+        "id": "d4",
+        "source": "https://docs.python.org/3/library/collections.html",
+        "text": "Counter counts hashable objects. deque supports efficient appends and pops at either end.",
+        "score": 0.03252247488101534
+      },
+      {
+        "id": "d6",
+        "source": "https://docs.python.org/3/library/hashlib.html",
+        "text": "hashlib provides SHA-256 hashing. Hashing is not encryption. Hash objects support incremental updates.",
+        "score": 0.015873015873015872
+      }
+    ],
+    "verdicts": [
+      {
+        "sentence": "deque supports efficient appends and pops at either end.",
+        "verdict": "supported",
+        "source": "d4",
+        "confidence": 0.990630567073822
+      }
+    ],
+    "predicted": "healthy",
+    "reason": "All claims match evidence",
+    "fix": "No remediation required."
+  },
+  {
+    "id": "support-18",
+    "query": "Can Counter count unhashable lists directly?",
+    "answer": "Counter accepts unhashable lists as keys.",
+    "expected": "contradicted",
+    "relevant": [
+      "d4"
+    ],
+    "provenance": "authored support scenario based on public documentation",
+    "chunks": [
+      {
+        "id": "d4",
+        "source": "https://docs.python.org/3/library/collections.html",
+        "text": "Counter counts hashable objects. deque supports efficient appends and pops at either end.",
+        "score": 0.03252247488101534
+      },
+      {
+        "id": "d5",
+        "source": "https://docs.python.org/3/library/venv.html",
+        "text": "venv creates isolated Python environments. Activation is optional. The environment's Python executable can be invoked directly.",
+        "score": 0.031544957774465976
+      },
+      {
+        "id": "d6",
+        "source": "https://docs.python.org/3/library/hashlib.html",
+        "text": "hashlib provides SHA-256 hashing. Hashing is not encryption. Hash objects support incremental updates.",
+        "score": 0.016129032258064516
+      }
+    ],
+    "verdicts": [
+      {
+        "sentence": "Counter accepts unhashable lists as keys.",
+        "verdict": "contradicted",
+        "source": "d6",
+        "confidence": 0.9799781441688538
+      }
+    ],
+    "predicted": "contradicted",
+    "reason": "Answer negates evidence",
+    "fix": "Regenerate using evidence."
+  },
+  {
+    "id": "support-19",
+    "query": "Does deque persist its queue after a process restart?",
+    "answer": "deque automatically persists queued items to disk.",
+    "expected": "unsupported",
+    "relevant": [
+      "d4"
+    ],
+    "provenance": "authored support scenario based on public documentation",
+    "chunks": [
+      {
+        "id": "d3",
+        "source": "https://docs.python.org/3/library/sqlite3.html",
+        "text": "SQLite supports parameter placeholders for binding values. A connection context manager commits or rolls back transactions but does not close the connection.",
+        "score": 0.03225806451612903
+      },
+      {
+        "id": "d4",
+        "source": "https://docs.python.org/3/library/collections.html",
+        "text": "Counter counts hashable objects. deque supports efficient appends and pops at either end.",
+        "score": 0.032018442622950824
+      },
+      {
+        "id": "d1",
+        "source": "https://docs.python.org/3/library/pathlib.html",
+        "text": "Path.mkdir creates a directory. With parents=True, missing parent directories are created. With exist_ok=True, an existing directory does not cause FileExistsError.",
+        "score": 0.031544957774465976
+      }
+    ],
+    "verdicts": [
+      {
+        "sentence": "deque automatically persists queued items to disk.",
+        "verdict": "contradicted",
+        "source": "d4",
+        "confidence": 0.9607369899749756
+      }
+    ],
+    "predicted": "contradicted",
+    "reason": "Answer negates evidence",
+    "fix": "Regenerate using evidence."
+  },
+  {
+    "id": "support-20",
+    "query": "How do I implement a double-ended queue?",
+    "answer": "",
+    "expected": "empty_answer",
+    "relevant": [
+      "d4"
+    ],
+    "provenance": "authored support scenario based on public documentation",
+    "chunks": [
+      {
+        "id": "d1",
+        "source": "https://docs.python.org/3/library/pathlib.html",
+        "text": "Path.mkdir creates a directory. With parents=True, missing parent directories are created. With exist_ok=True, an existing directory does not cause FileExistsError.",
+        "score": 0.032018442622950824
+      },
+      {
+        "id": "d3",
+        "source": "https://docs.python.org/3/library/sqlite3.html",
+        "text": "SQLite supports parameter placeholders for binding values. A connection context manager commits or rolls back transactions but does not close the connection.",
+        "score": 0.03200204813108039
+      },
+      {
+        "id": "d2",
+        "source": "https://docs.python.org/3/library/json.html",
+        "text": "json.loads deserializes a JSON string. json.dumps serializes a Python object to a JSON string. Invalid JSON raises JSONDecodeError.",
+        "score": 0.03128054740957967
+      }
+    ],
+    "verdicts": [],
+    "predicted": "empty_answer",
+    "reason": "No answer sentences",
+    "fix": "Inspect generation output."
+  },
+  {
+    "id": "support-21",
+    "query": "Our CI runner cannot activate a virtual environment. Can we invoke its interpreter directly?",
+    "answer": "The environment's Python executable can be invoked directly.",
+    "expected": "healthy",
+    "relevant": [
+      "d5"
+    ],
+    "provenance": "authored support scenario based on public documentation",
+    "chunks": [
+      {
+        "id": "d5",
+        "source": "https://docs.python.org/3/library/venv.html",
+        "text": "venv creates isolated Python environments. Activation is optional. The environment's Python executable can be invoked directly.",
+        "score": 0.03278688524590164
+      },
+      {
+        "id": "d1",
+        "source": "https://docs.python.org/3/library/pathlib.html",
+        "text": "Path.mkdir creates a directory. With parents=True, missing parent directories are created. With exist_ok=True, an existing directory does not cause FileExistsError.",
+        "score": 0.03200204813108039
+      },
+      {
+        "id": "d2",
+        "source": "https://docs.python.org/3/library/json.html",
+        "text": "json.loads deserializes a JSON string. json.dumps serializes a Python object to a JSON string. Invalid JSON raises JSONDecodeError.",
+        "score": 0.03200204813108039
+      }
+    ],
+    "verdicts": [
+      {
+        "sentence": "The environment's Python executable can be invoked directly.",
+        "verdict": "supported",
+        "source": "d5",
+        "confidence": 0.992100179195404
+      }
+    ],
+    "predicted": "healthy",
+    "reason": "All claims match evidence",
+    "fix": "No remediation required."
+  },
+  {
+    "id": "support-22",
+    "query": "Must a virtual environment be activated before using its interpreter?",
+    "answer": "Activation is mandatory.",
+    "expected": "contradicted",
+    "relevant": [
+      "d5"
+    ],
+    "provenance": "authored support scenario based on public documentation",
+    "chunks": [
+      {
+        "id": "d5",
+        "source": "https://docs.python.org/3/library/venv.html",
+        "text": "venv creates isolated Python environments. Activation is optional. The environment's Python executable can be invoked directly.",
+        "score": 0.03278688524590164
+      },
+      {
+        "id": "d1",
+        "source": "https://docs.python.org/3/library/pathlib.html",
+        "text": "Path.mkdir creates a directory. With parents=True, missing parent directories are created. With exist_ok=True, an existing directory does not cause FileExistsError.",
+        "score": 0.03200204813108039
+      },
+      {
+        "id": "d2",
+        "source": "https://docs.python.org/3/library/json.html",
+        "text": "json.loads deserializes a JSON string. json.dumps serializes a Python object to a JSON string. Invalid JSON raises JSONDecodeError.",
+        "score": 0.03149801587301587
+      }
+    ],
+    "verdicts": [
+      {
+        "sentence": "Activation is mandatory.",
+        "verdict": "contradicted",
+        "source": "d5",
+        "confidence": 0.9983343482017517
+      }
+    ],
+    "predicted": "contradicted",
+    "reason": "Answer negates evidence",
+    "fix": "Regenerate using evidence."
+  },
+  {
+    "id": "support-23",
+    "query": "How can I isolate dependencies for two Python projects?",
+    "answer": "venv creates isolated Python environments.",
+    "expected": "healthy",
+    "relevant": [
+      "d5"
+    ],
+    "provenance": "authored support scenario based on public documentation",
+    "chunks": [
+      {
+        "id": "d5",
+        "source": "https://docs.python.org/3/library/venv.html",
+        "text": "venv creates isolated Python environments. Activation is optional. The environment's Python executable can be invoked directly.",
+        "score": 0.03278688524590164
+      },
+      {
+        "id": "d2",
+        "source": "https://docs.python.org/3/library/json.html",
+        "text": "json.loads deserializes a JSON string. json.dumps serializes a Python object to a JSON string. Invalid JSON raises JSONDecodeError.",
+        "score": 0.03225806451612903
+      },
+      {
+        "id": "d3",
+        "source": "https://docs.python.org/3/library/sqlite3.html",
+        "text": "SQLite supports parameter placeholders for binding values. A connection context manager commits or rolls back transactions but does not close the connection.",
+        "score": 0.03125763125763126
+      }
+    ],
+    "verdicts": [
+      {
+        "sentence": "venv creates isolated Python environments.",
+        "verdict": "contradicted",
+        "source": "d3",
+        "confidence": 0.9995881915092468
+      }
+    ],
+    "predicted": "contradicted",
+    "reason": "Answer negates evidence",
+    "fix": "Regenerate using evidence."
+  },
+  {
+    "id": "support-24",
+    "query": "Does venv isolate network access and filesystem permissions?",
+    "answer": "venv provides a security sandbox for network and filesystem access.",
+    "expected": "unsupported",
+    "relevant": [
+      "d5"
+    ],
+    "provenance": "authored support scenario based on public documentation",
+    "chunks": [
+      {
+        "id": "d1",
+        "source": "https://docs.python.org/3/library/pathlib.html",
+        "text": "Path.mkdir creates a directory. With parents=True, missing parent directories are created. With exist_ok=True, an existing directory does not cause FileExistsError.",
+        "score": 0.03252247488101534
+      },
+      {
+        "id": "d5",
+        "source": "https://docs.python.org/3/library/venv.html",
+        "text": "venv creates isolated Python environments. Activation is optional. The environment's Python executable can be invoked directly.",
+        "score": 0.032018442622950824
+      },
+      {
+        "id": "d3",
+        "source": "https://docs.python.org/3/library/sqlite3.html",
+        "text": "SQLite supports parameter placeholders for binding values. A connection context manager commits or rolls back transactions but does not close the connection.",
+        "score": 0.031754032258064516
+      }
+    ],
+    "verdicts": [
+      {
+        "sentence": "venv provides a security sandbox for network and filesystem access.",
+        "verdict": "unsupported",
+        "source": null
+      }
+    ],
+    "predicted": "unsupported",
+    "reason": "Claim not verified by retrieved evidence",
+    "fix": "Abstain or retrieve stronger evidence."
+  },
+  {
+    "id": "support-25",
+    "query": "Can I run a virtual environment interpreter without sourcing activate?",
+    "answer": "",
+    "expected": "empty_answer",
+    "relevant": [
+      "d5"
+    ],
+    "provenance": "authored support scenario based on public documentation",
+    "chunks": [
+      {
+        "id": "d5",
+        "source": "https://docs.python.org/3/library/venv.html",
+        "text": "venv creates isolated Python environments. Activation is optional. The environment's Python executable can be invoked directly.",
+        "score": 0.03278688524590164
+      },
+      {
+        "id": "d1",
+        "source": "https://docs.python.org/3/library/pathlib.html",
+        "text": "Path.mkdir creates a directory. With parents=True, missing parent directories are created. With exist_ok=True, an existing directory does not cause FileExistsError.",
+        "score": 0.03225806451612903
+      },
+      {
+        "id": "d2",
+        "source": "https://docs.python.org/3/library/json.html",
+        "text": "json.loads deserializes a JSON string. json.dumps serializes a Python object to a JSON string. Invalid JSON raises JSONDecodeError.",
+        "score": 0.031746031746031744
+      }
+    ],
+    "verdicts": [],
+    "predicted": "empty_answer",
+    "reason": "No answer sentences",
+    "fix": "Inspect generation output."
+  },
+  {
+    "id": "support-26",
+    "query": "How do I calculate a SHA-256 checksum for a file in chunks?",
+    "answer": "Hash objects support incremental updates.",
+    "expected": "healthy",
+    "relevant": [
+      "d6"
+    ],
+    "provenance": "authored support scenario based on public documentation",
+    "chunks": [
+      {
+        "id": "d6",
+        "source": "https://docs.python.org/3/library/hashlib.html",
+        "text": "hashlib provides SHA-256 hashing. Hashing is not encryption. Hash objects support incremental updates.",
+        "score": 0.03252247488101534
+      },
+      {
+        "id": "d1",
+        "source": "https://docs.python.org/3/library/pathlib.html",
+        "text": "Path.mkdir creates a directory. With parents=True, missing parent directories are created. With exist_ok=True, an existing directory does not cause FileExistsError.",
+        "score": 0.031746031746031744
+      },
+      {
+        "id": "d3",
+        "source": "https://docs.python.org/3/library/sqlite3.html",
+        "text": "SQLite supports parameter placeholders for binding values. A connection context manager commits or rolls back transactions but does not close the connection.",
+        "score": 0.031544957774465976
+      }
+    ],
+    "verdicts": [
+      {
+        "sentence": "Hash objects support incremental updates.",
+        "verdict": "contradicted",
+        "source": "d6",
+        "confidence": 0.977024257183075
+      }
+    ],
+    "predicted": "contradicted",
+    "reason": "Answer negates evidence",
+    "fix": "Regenerate using evidence."
+  },
+  {
+    "id": "support-27",
+    "query": "Can I decrypt a SHA-256 digest to recover the original data?",
+    "answer": "Hashing is encryption.",
+    "expected": "contradicted",
+    "relevant": [
+      "d6"
+    ],
+    "provenance": "authored support scenario based on public documentation",
+    "chunks": [
+      {
+        "id": "d2",
+        "source": "https://docs.python.org/3/library/json.html",
+        "text": "json.loads deserializes a JSON string. json.dumps serializes a Python object to a JSON string. Invalid JSON raises JSONDecodeError.",
+        "score": 0.032266458495966696
+      },
+      {
+        "id": "d6",
+        "source": "https://docs.python.org/3/library/hashlib.html",
+        "text": "hashlib provides SHA-256 hashing. Hashing is not encryption. Hash objects support incremental updates.",
+        "score": 0.032018442622950824
+      },
+      {
+        "id": "d3",
+        "source": "https://docs.python.org/3/library/sqlite3.html",
+        "text": "SQLite supports parameter placeholders for binding values. A connection context manager commits or rolls back transactions but does not close the connection.",
+        "score": 0.0315136476426799
+      }
+    ],
+    "verdicts": [
+      {
+        "sentence": "Hashing is encryption.",
+        "verdict": "contradicted",
+        "source": "d6",
+        "confidence": 0.9990253448486328
+      }
+    ],
+    "predicted": "contradicted",
+    "reason": "Answer negates evidence",
+    "fix": "Regenerate using evidence."
+  },
+  {
+    "id": "support-28",
+    "query": "Does Python provide SHA-256 without a third-party library?",
+    "answer": "hashlib provides SHA-256 hashing.",
+    "expected": "healthy",
+    "relevant": [
+      "d6"
+    ],
+    "provenance": "authored support scenario based on public documentation",
+    "chunks": [
+      {
+        "id": "d6",
+        "source": "https://docs.python.org/3/library/hashlib.html",
+        "text": "hashlib provides SHA-256 hashing. Hashing is not encryption. Hash objects support incremental updates.",
+        "score": 0.032018442622950824
+      },
+      {
+        "id": "d2",
+        "source": "https://docs.python.org/3/library/json.html",
+        "text": "json.loads deserializes a JSON string. json.dumps serializes a Python object to a JSON string. Invalid JSON raises JSONDecodeError.",
+        "score": 0.03200204813108039
+      },
+      {
+        "id": "d1",
+        "source": "https://docs.python.org/3/library/pathlib.html",
+        "text": "Path.mkdir creates a directory. With parents=True, missing parent directories are created. With exist_ok=True, an existing directory does not cause FileExistsError.",
+        "score": 0.03177805800756621
+      }
+    ],
+    "verdicts": [
+      {
+        "sentence": "hashlib provides SHA-256 hashing.",
+        "verdict": "contradicted",
+        "source": "d2",
+        "confidence": 0.8935617208480835
+      }
+    ],
+    "predicted": "contradicted",
+    "reason": "Answer negates evidence",
+    "fix": "Regenerate using evidence."
+  },
+  {
+    "id": "support-29",
+    "query": "Does hashlib automatically salt every password digest?",
+    "answer": "hashlib automatically generates a unique salt for every digest.",
+    "expected": "unsupported",
+    "relevant": [
+      "d6"
+    ],
+    "provenance": "authored support scenario based on public documentation",
+    "chunks": [
+      {
+        "id": "d6",
+        "source": "https://docs.python.org/3/library/hashlib.html",
+        "text": "hashlib provides SHA-256 hashing. Hashing is not encryption. Hash objects support incremental updates.",
+        "score": 0.032266458495966696
+      },
+      {
+        "id": "d3",
+        "source": "https://docs.python.org/3/library/sqlite3.html",
+        "text": "SQLite supports parameter placeholders for binding values. A connection context manager commits or rolls back transactions but does not close the connection.",
+        "score": 0.03200204813108039
+      },
+      {
+        "id": "d1",
+        "source": "https://docs.python.org/3/library/pathlib.html",
+        "text": "Path.mkdir creates a directory. With parents=True, missing parent directories are created. With exist_ok=True, an existing directory does not cause FileExistsError.",
+        "score": 0.031544957774465976
+      }
+    ],
+    "verdicts": [
+      {
+        "sentence": "hashlib automatically generates a unique salt for every digest.",
+        "verdict": "contradicted",
+        "source": "d1",
+        "confidence": 0.983224630355835
+      }
+    ],
+    "predicted": "contradicted",
+    "reason": "Answer negates evidence",
+    "fix": "Regenerate using evidence."
+  },
+  {
+    "id": "support-30",
+    "query": "How do I update a digest while streaming a large file?",
+    "answer": "",
+    "expected": "empty_answer",
+    "relevant": [
+      "d6"
+    ],
+    "provenance": "authored support scenario based on public documentation",
+    "chunks": [
+      {
+        "id": "d1",
+        "source": "https://docs.python.org/3/library/pathlib.html",
+        "text": "Path.mkdir creates a directory. With parents=True, missing parent directories are created. With exist_ok=True, an existing directory does not cause FileExistsError.",
+        "score": 0.03177805800756621
+      },
+      {
+        "id": "d2",
+        "source": "https://docs.python.org/3/library/json.html",
+        "text": "json.loads deserializes a JSON string. json.dumps serializes a Python object to a JSON string. Invalid JSON raises JSONDecodeError.",
+        "score": 0.031754032258064516
+      },
+      {
+        "id": "d3",
+        "source": "https://docs.python.org/3/library/sqlite3.html",
+        "text": "SQLite supports parameter placeholders for binding values. A connection context manager commits or rolls back transactions but does not close the connection.",
+        "score": 0.031746031746031744
+      }
+    ],
+    "verdicts": [],
+    "predicted": "empty_answer",
+    "reason": "No answer sentences",
+    "fix": "Inspect generation output."
+  }
+]

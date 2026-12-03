@@ -129,7 +129,7 @@ A bounded, rule-directed agent connects the retrieval and claim-verification mod
 - POST /api/diagnose — question and answer diagnosis, baseline or opt-in semantic NLI.
 - POST /api/chat — start a diagnostic conversation or follow up using a session ID.
 
-See [agent architecture and usage](docs/agent.md). This is a task-oriented conversational workflow, not a generative LLM agent or autonomous remediation system. The existing evaluation scores do not measure agent performance.
+See [agent architecture and usage](docs/agent.md). This is a task-oriented conversational workflow, not a generative LLM agent or autonomous remediation system. The existing evaluation scores do not measure agent performance. A [real semantic HTTP smoke test](results/agent-http/summary.md) passed for diagnosis, chat and follow-ups; it is a single paraphrase scenario, not an agent accuracy benchmark.
 
 ## Operational API
 

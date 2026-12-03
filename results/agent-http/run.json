@@ -1,0 +1,318 @@
+[
+  {
+    "endpoint": "/api/diagnose",
+    "elapsed_ms": 9708.468315000006,
+    "response": {
+      "query": "Path.mkdir missing parent directories parents=True",
+      "answer": "Missing parent directories are created when parents=True is used.",
+      "mode": "semantic",
+      "status": "supported",
+      "claims": [
+        {
+          "sentence": "Missing parent directories are created when parents=True is used.",
+          "verdict": "supported",
+          "source": "d1",
+          "confidence": 0.9982926249504089
+        }
+      ],
+      "evidence": [
+        {
+          "id": "d1",
+          "source": "https://docs.python.org/3/library/pathlib.html",
+          "text": "Path.mkdir creates a directory. With parents=True, missing parent directories are created. With exist_ok=True, an existing directory does not cause FileExistsError.",
+          "score": 0.03278688524590164
+        },
+        {
+          "id": "d2",
+          "source": "https://docs.python.org/3/library/json.html",
+          "text": "json.loads deserializes a JSON string. json.dumps serializes a Python object to a JSON string. Invalid JSON raises JSONDecodeError.",
+          "score": 0.016129032258064516
+        },
+        {
+          "id": "d5",
+          "source": "https://docs.python.org/3/library/venv.html",
+          "text": "venv creates isolated Python environments. Activation is optional. The environment's Python executable can be invoked directly.",
+          "score": 0.015873015873015872
+        }
+      ],
+      "steps": [
+        {
+          "tool": "retrieve",
+          "k": 3,
+          "document_ids": [
+            "d1",
+            "d2",
+            "d5"
+          ]
+        },
+        {
+          "tool": "verify",
+          "claim_count": 1,
+          "mode": "semantic"
+        },
+        {
+          "decision": "stop",
+          "status": "supported"
+        }
+      ],
+      "recommendation": "Retrieved evidence supports the checked claims; review sources.",
+      "requires_human_review": false
+    }
+  },
+  {
+    "endpoint": "/api/chat",
+    "elapsed_ms": 102.20336199999736,
+    "response": {
+      "session_id": "a53ceda0-0b98-44a3-a010-d9c16efcaac2",
+      "reply": "Retrieved evidence supports the checked claims; review sources.",
+      "diagnosis": {
+        "query": "Path.mkdir missing parent directories parents=True",
+        "answer": "Missing parent directories are created when parents=True is used.",
+        "mode": "semantic",
+        "status": "supported",
+        "claims": [
+          {
+            "sentence": "Missing parent directories are created when parents=True is used.",
+            "verdict": "supported",
+            "source": "d1",
+            "confidence": 0.9982926249504089
+          }
+        ],
+        "evidence": [
+          {
+            "id": "d1",
+            "source": "https://docs.python.org/3/library/pathlib.html",
+            "text": "Path.mkdir creates a directory. With parents=True, missing parent directories are created. With exist_ok=True, an existing directory does not cause FileExistsError.",
+            "score": 0.03278688524590164
+          },
+          {
+            "id": "d2",
+            "source": "https://docs.python.org/3/library/json.html",
+            "text": "json.loads deserializes a JSON string. json.dumps serializes a Python object to a JSON string. Invalid JSON raises JSONDecodeError.",
+            "score": 0.016129032258064516
+          },
+          {
+            "id": "d5",
+            "source": "https://docs.python.org/3/library/venv.html",
+            "text": "venv creates isolated Python environments. Activation is optional. The environment's Python executable can be invoked directly.",
+            "score": 0.015873015873015872
+          }
+        ],
+        "steps": [
+          {
+            "tool": "retrieve",
+            "k": 3,
+            "document_ids": [
+              "d1",
+              "d2",
+              "d5"
+            ]
+          },
+          {
+            "tool": "verify",
+            "claim_count": 1,
+            "mode": "semantic"
+          },
+          {
+            "decision": "stop",
+            "status": "supported"
+          }
+        ],
+        "recommendation": "Retrieved evidence supports the checked claims; review sources.",
+        "requires_human_review": false
+      }
+    }
+  },
+  {
+    "endpoint": "/api/chat",
+    "elapsed_ms": 3.3177680000022747,
+    "response": {
+      "session_id": "a53ceda0-0b98-44a3-a010-d9c16efcaac2",
+      "reply": "Missing parent directories are created when parents=True is used.: supported",
+      "diagnosis": {
+        "query": "Path.mkdir missing parent directories parents=True",
+        "answer": "Missing parent directories are created when parents=True is used.",
+        "mode": "semantic",
+        "status": "supported",
+        "claims": [
+          {
+            "sentence": "Missing parent directories are created when parents=True is used.",
+            "verdict": "supported",
+            "source": "d1",
+            "confidence": 0.9982926249504089
+          }
+        ],
+        "evidence": [
+          {
+            "id": "d1",
+            "source": "https://docs.python.org/3/library/pathlib.html",
+            "text": "Path.mkdir creates a directory. With parents=True, missing parent directories are created. With exist_ok=True, an existing directory does not cause FileExistsError.",
+            "score": 0.03278688524590164
+          },
+          {
+            "id": "d2",
+            "source": "https://docs.python.org/3/library/json.html",
+            "text": "json.loads deserializes a JSON string. json.dumps serializes a Python object to a JSON string. Invalid JSON raises JSONDecodeError.",
+            "score": 0.016129032258064516
+          },
+          {
+            "id": "d5",
+            "source": "https://docs.python.org/3/library/venv.html",
+            "text": "venv creates isolated Python environments. Activation is optional. The environment's Python executable can be invoked directly.",
+            "score": 0.015873015873015872
+          }
+        ],
+        "steps": [
+          {
+            "tool": "retrieve",
+            "k": 3,
+            "document_ids": [
+              "d1",
+              "d2",
+              "d5"
+            ]
+          },
+          {
+            "tool": "verify",
+            "claim_count": 1,
+            "mode": "semantic"
+          },
+          {
+            "decision": "stop",
+            "status": "supported"
+          }
+        ],
+        "recommendation": "Retrieved evidence supports the checked claims; review sources.",
+        "requires_human_review": false
+      }
+    }
+  },
+  {
+    "endpoint": "/api/chat",
+    "elapsed_ms": 3.123611999996001,
+    "response": {
+      "session_id": "a53ceda0-0b98-44a3-a010-d9c16efcaac2",
+      "reply": "https://docs.python.org/3/library/pathlib.html\nhttps://docs.python.org/3/library/json.html\nhttps://docs.python.org/3/library/venv.html",
+      "diagnosis": {
+        "query": "Path.mkdir missing parent directories parents=True",
+        "answer": "Missing parent directories are created when parents=True is used.",
+        "mode": "semantic",
+        "status": "supported",
+        "claims": [
+          {
+            "sentence": "Missing parent directories are created when parents=True is used.",
+            "verdict": "supported",
+            "source": "d1",
+            "confidence": 0.9982926249504089
+          }
+        ],
+        "evidence": [
+          {
+            "id": "d1",
+            "source": "https://docs.python.org/3/library/pathlib.html",
+            "text": "Path.mkdir creates a directory. With parents=True, missing parent directories are created. With exist_ok=True, an existing directory does not cause FileExistsError.",
+            "score": 0.03278688524590164
+          },
+          {
+            "id": "d2",
+            "source": "https://docs.python.org/3/library/json.html",
+            "text": "json.loads deserializes a JSON string. json.dumps serializes a Python object to a JSON string. Invalid JSON raises JSONDecodeError.",
+            "score": 0.016129032258064516
+          },
+          {
+            "id": "d5",
+            "source": "https://docs.python.org/3/library/venv.html",
+            "text": "venv creates isolated Python environments. Activation is optional. The environment's Python executable can be invoked directly.",
+            "score": 0.015873015873015872
+          }
+        ],
+        "steps": [
+          {
+            "tool": "retrieve",
+            "k": 3,
+            "document_ids": [
+              "d1",
+              "d2",
+              "d5"
+            ]
+          },
+          {
+            "tool": "verify",
+            "claim_count": 1,
+            "mode": "semantic"
+          },
+          {
+            "decision": "stop",
+            "status": "supported"
+          }
+        ],
+        "recommendation": "Retrieved evidence supports the checked claims; review sources.",
+        "requires_human_review": false
+      }
+    }
+  },
+  {
+    "endpoint": "/api/chat",
+    "elapsed_ms": 94.68697600000553,
+    "response": {
+      "session_id": "a53ceda0-0b98-44a3-a010-d9c16efcaac2",
+      "reply": "Retrieved evidence supports the checked claims; review sources.",
+      "diagnosis": {
+        "query": "Path.mkdir missing parent directories parents=True",
+        "answer": "Missing parent directories are created when parents=True is used.",
+        "mode": "semantic",
+        "status": "supported",
+        "claims": [
+          {
+            "sentence": "Missing parent directories are created when parents=True is used.",
+            "verdict": "supported",
+            "source": "d1",
+            "confidence": 0.9982926249504089
+          }
+        ],
+        "evidence": [
+          {
+            "id": "d1",
+            "source": "https://docs.python.org/3/library/pathlib.html",
+            "text": "Path.mkdir creates a directory. With parents=True, missing parent directories are created. With exist_ok=True, an existing directory does not cause FileExistsError.",
+            "score": 0.03278688524590164
+          },
+          {
+            "id": "d2",
+            "source": "https://docs.python.org/3/library/json.html",
+            "text": "json.loads deserializes a JSON string. json.dumps serializes a Python object to a JSON string. Invalid JSON raises JSONDecodeError.",
+            "score": 0.016129032258064516
+          },
+          {
+            "id": "d5",
+            "source": "https://docs.python.org/3/library/venv.html",
+            "text": "venv creates isolated Python environments. Activation is optional. The environment's Python executable can be invoked directly.",
+            "score": 0.015873015873015872
+          }
+        ],
+        "steps": [
+          {
+            "tool": "retrieve",
+            "k": 3,
+            "document_ids": [
+              "d1",
+              "d2",
+              "d5"
+            ]
+          },
+          {
+            "tool": "verify",
+            "claim_count": 1,
+            "mode": "semantic"
+          },
+          {
+            "decision": "stop",
+            "status": "supported"
+          }
+        ],
+        "recommendation": "Retrieved evidence supports the checked claims; review sources.",
+        "requires_human_review": false
+      }
+    }
+  }
+]

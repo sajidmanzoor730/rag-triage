@@ -1,0 +1,33 @@
+name: Unchanged target probe
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'triage/probe.py'
+      - '.github/workflows/target-probe.yml'
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: sajidmanzoor730/help-center-rag
+          ref: b97428fa9f683c77c809460087beeaae235f4a87
+          path: target
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r requirements-probe.txt
+      - run: |
+          mkdir -p results/target
+          set -o pipefail
+          python -m triage.probe --target target | tee results/target/probe.log
+      - uses: actions/upload-artifact@v4
+        with:
+          name: measured-target-probe
+          path: results/target/probe.log

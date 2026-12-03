@@ -2,31 +2,31 @@
   {
     "id": "d1",
     "source": "https://docs.python.org/3/library/pathlib.html",
-    "text": "Path.exists checks whether a path exists. Path.mkdir creates a directory."
+    "text": "Path.mkdir creates a directory. With parents=True, missing parent directories are created. With exist_ok=True, an existing directory does not cause FileExistsError."
   },
   {
     "id": "d2",
     "source": "https://docs.python.org/3/library/json.html",
-    "text": "json.loads decodes a JSON string. json.dumps serializes an object to a JSON string."
+    "text": "json.loads deserializes a JSON string. json.dumps serializes a Python object to a JSON string. Invalid JSON raises JSONDecodeError."
   },
   {
     "id": "d3",
     "source": "https://docs.python.org/3/library/sqlite3.html",
-    "text": "SQLite stores data in a local database file. Parameter substitution binds values to SQL placeholders."
+    "text": "SQLite supports parameter placeholders for binding values. A connection context manager commits or rolls back transactions but does not close the connection."
   },
   {
     "id": "d4",
     "source": "https://docs.python.org/3/library/collections.html",
-    "text": "Counter counts hashable objects. deque supports appending and popping at both ends."
+    "text": "Counter counts hashable objects. deque supports efficient appends and pops at either end."
   },
   {
     "id": "d5",
     "source": "https://docs.python.org/3/library/venv.html",
-    "text": "venv creates isolated Python environments. Activation is optional."
+    "text": "venv creates isolated Python environments. Activation is optional. The environment's Python executable can be invoked directly."
   },
   {
     "id": "d6",
     "source": "https://docs.python.org/3/library/hashlib.html",
-    "text": "hashlib provides SHA-256 hashing. Hashing is not encryption."
+    "text": "hashlib provides SHA-256 hashing. Hashing is not encryption. Hash objects support incremental updates."
   }
 ]

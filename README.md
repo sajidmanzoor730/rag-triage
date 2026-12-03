@@ -131,12 +131,87 @@ A bounded, rule-directed agent connects the retrieval and claim-verification mod
 
 See [agent architecture and usage](docs/agent.md). This is a task-oriented conversational workflow, not a generative LLM agent or autonomous remediation system. The existing evaluation scores do not measure agent performance. A [real semantic HTTP smoke test](results/agent-http/summary.md) passed for diagnosis, chat and follow-ups; it is a single paraphrase scenario, not an agent accuracy benchmark.
 
+### Real semantic HTTP request and response
+
+The following request was executed against a running Uvicorn server with real MiniLM and DeBERTa model inference enabled. To reproduce locally, install `requirements-probe.txt`, set `TRIAGE_ENABLE_SEMANTIC=1`, and start `uvicorn triage.api:app --host 127.0.0.1` (include an admin bearer token if authentication is configured).
+
+```bash
+curl -X POST http://127.0.0.1:8000/api/diagnose \
+  -H 'Content-Type: application/json' \
+  -d '{"query":"Path.mkdir missing parent directories parents=True","answer":"Missing parent directories are created when parents=True is used.","mode":"semantic"}'
+```
+
+Recorded HTTP 200 response excerpt (one of three evidence documents shown; other unchanged response fields omitted):
+
+```json
+{
+  "mode": "semantic",
+  "status": "supported",
+  "claims": [
+    {
+      "sentence": "Missing parent directories are created when parents=True is used.",
+      "verdict": "supported",
+      "source": "d1",
+      "confidence": 0.9982926249504089
+    }
+  ],
+  "evidence": [
+    {
+      "id": "d1",
+      "source": "https://docs.python.org/3/library/pathlib.html",
+      "text": "Path.mkdir creates a directory. With parents=True, missing parent directories are created. With exist_ok=True, an existing directory does not cause FileExistsError.",
+      "score": 0.03278688524590164
+    }
+  ],
+  "steps": [
+    {
+      "tool": "retrieve",
+      "k": 3,
+      "document_ids": [
+        "d1",
+        "d2",
+        "d5"
+      ]
+    },
+    {
+      "tool": "verify",
+      "claim_count": 1,
+      "mode": "semantic"
+    },
+    {
+      "decision": "stop",
+      "status": "supported"
+    }
+  ],
+  "recommendation": "Retrieved evidence supports the checked claims; review sources.",
+  "requires_human_review": false
+}
+```
+
+The confidence value is the model score for **one tested claim**, not overall accuracy or calibrated reliability.
+
+### HTTP integration results — measured in CI
+
+| Request | Elapsed time |
+|---|---:|
+| First diagnosis, including lazy model initialization | 9.71 s |
+| Warm semantic chat diagnosis | 102.20 ms |
+| Explanation follow-up (stored state) | 3.32 ms |
+| Sources follow-up (stored state) | 3.12 ms |
+| Warm semantic retry | 94.69 ms |
+
+[Green CI run](https://github.com/sajidmanzoor730/rag-triage/actions/runs/47079037875) · [Full recorded responses](results/agent-http/run.json) · [Summary](results/agent-http/summary.md) · [Provenance](results/agent-http/provenance.json).
+
+These timings were measured in a single CI run and are not production latency or throughput targets. The test exercises one authored paraphrase scenario, real NLI scoring, persistence and conversational follow-ups. It is an integration smoke test, not a scale or agent accuracy benchmark.
+
 ## Operational API
 
 | Method | Endpoint | Purpose |
 |---|---|---|
 | GET | /health | Process health |
 | GET | /ready | Storage readiness |
+| POST | /api/diagnose | Diagnose a question and answer with optional real NLI |
+| POST | /api/chat | Start or continue a persisted diagnostic conversation |
 | POST | /api/incidents | Validate trace and generate findings |
 | GET | /api/incidents | List up to 200 recent incidents |
 | PATCH | /api/incidents/{incident_id} | Record a lifecycle transition and note |
@@ -181,16 +256,17 @@ The initial hybrid + NLI experiment scored 17/30 (56.7%), below the lexical base
 
 ## Limits
 
-- **Dataset size and independence:** 30 development cases and 20 separately authored holdout cases over small Python documentation-summary corpora. The development cases informed revision. The holdout was frozen before initial evaluation, but is not independently collected, representative production traffic or a third-party benchmark. Small class counts make recall estimates uncertain.
+- **Dataset size and independence:** 30 synthetic, authored development cases and 20 separately authored synthetic holdout cases over small Python documentation-summary corpora. The development cases informed revision. The holdout was frozen before initial evaluation, but is not independently collected, representative production traffic or a third-party benchmark. Small class counts make recall estimates uncertain.
 - **Baseline:** lexical ranking and normalized exact sentence matching remain intentionally simple and miss paraphrased contradictions.
 - **Semantic engine:** MiniLM hybrid retrieval with reciprocal rank fusion and DeBERTa NLI improves classification but does not guarantee factual correctness. Thresholds and token-overlap gating are not independently calibrated; numerical, multi-hop, conflicting or out-of-domain evidence may fail. Three development errors and one holdout error remain.
 - **Retrieval diagnosis:** gold relevant-document IDs are provided by labeled evaluation fixtures; ordinary production requests lack this oracle. A missing labeled source may reflect corpus coverage rather than ranking failure. The holdout retrieval metrics did not improve with semantic mode.
 - **Cost and latency:** model downloads and initialization are excluded from reported case timings. Semantic inference is substantially slower than the baseline; no throughput, load or hardware-generalization claim is made.
+- **Agent and conversation:** bounded rule-directed tool orchestration, not LLM-based tool selection, generative planning, open-ended dialogue or autonomous remediation. The semantic HTTP smoke test covers one scenario only; no scale validation or independent agent benchmark is claimed.
 - **Operational scope:** the offline evaluator remains separate from operational trace evaluation; the new diagnostic API reuses retrieval and claim-verification code, but does not constitute a production RAG pipeline. No live customer incidents, tenant isolation, production-scale validation or automatic remediation are claimed.
 
-## Next steps
+## Release scope
 
-Expand independently sourced evaluation coverage, test numerical and conflicting-evidence cases, calibrate verification thresholds on a separate validation split, and evaluate latency including cold start. Preserve the existing holdout as a historical benchmark; do not tune on its errors and then describe it as unseen evaluation.
+The v1.0 release scope is frozen around reproducible offline evaluation, the local incident console and the bounded diagnostic conversation API. The separate optional private-target probe is not part of public release validation: its CI run could not check out the private target repository and performed no inference. No private-target validation is claimed. The public benchmark and semantic HTTP smoke test do not depend on the private repository.
 
 ## Operational console
 

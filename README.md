@@ -30,7 +30,7 @@ python -m src.run
 
 Run tests with `python -m pytest -q`.
 
-Optional semantic evaluation (requires model downloads): `pip install -r requirements-probe.txt` then `python -m src.run --mode semantic`. This mode is not yet benchmarked.
+Optional semantic evaluation (requires model downloads): `pip install -r requirements-probe.txt` then `python -m src.run --mode semantic`. This mode is benchmarked separately.
 
 ## How it works
 
@@ -148,15 +148,24 @@ docs/                 Architecture, runbook and evaluation methodology
 
 The baseline evaluation contains 30 authored documentation-grounded cases. Each case includes a question, answer, relevant document identifiers and expected failure category. The runner records ranked evidence, sentence verdicts, predicted category, reason and remediation. The confusion matrix and per-class metrics expose errors that aggregate accuracy can hide.
 
-The verified baseline achieved 20/30 correct classifications; all 12 tests passed in the associated CI run. Contradiction recall was zero on the six expected contradiction cases, so the baseline should not be treated as a dependable contradiction detector. Semantic evaluation is a separate experiment, not an improvement claim until its results are verified.
+The verified baseline achieved 20/30 correct classifications; all 12 tests passed in the associated CI run. Contradiction recall was zero on the six expected contradiction cases, so the baseline should not be treated as a dependable contradiction detector. Semantic evaluation is a separate experiment, and its verified results show a regression.
 
 ## Security and deployment boundaries
 
 The console is designed for local use. Docker Compose binds to loopback. The API does not yet enforce authentication or tenant isolation. Do not expose it directly to the internet or submit confidential customer traces. The optional local probe imports trusted target code and does not automatically apply remediation. See [SECURITY.md](SECURITY.md) and the [runbook](docs/runbook.md).
 
+## Comparative model evaluation
+
+| Mode | Correct | Accuracy |
+|---|---:|---:|
+| Lexical + exact matching | 20/30 | 66.7% |
+| Hybrid + NLI | 17/30 | 56.7% |
+
+The semantic experiment completed successfully but regressed by 10 percentage points. The deterministic baseline remains the default. See [semantic output](results/semantic/run.json), [error analysis](results/semantic/summary.md) and [CI evidence](https://github.com/sajidmanzoor730/rag-triage/actions/runs/47064385996).
+
 ## Limits
 
-Small corpus; lexical retrieval and exact sentence matching are limited heuristics. Gold relevance labels are evaluation inputs, not available in ordinary production requests. The current dataset has no expected retrieval-miss cases. Optional semantic and hybrid evaluation is integrated but has not yet been validated; baseline results exclude these models. These results do not establish production performance.
+Small corpus; lexical retrieval and exact sentence matching are limited heuristics. Gold relevance labels are evaluation inputs, not available in ordinary production requests. The current dataset has no expected retrieval-miss cases. Optional semantic and hybrid evaluation is integrated but was executed successfully but underperformed the baseline. These results do not establish production performance.
 
 ## Next steps
 

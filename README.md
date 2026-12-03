@@ -30,6 +30,8 @@ python -m src.run
 
 Run tests with `python -m pytest -q`.
 
+Optional semantic evaluation: install `requirements-probe.txt` and run `python -m src.run --mode semantic`. This downloads public models and writes separate results.
+
 Optional semantic evaluation (requires model downloads): `pip install -r requirements-probe.txt` then `python -m src.run --mode semantic`. This mode is not yet benchmarked.
 
 ## How it works
@@ -77,7 +79,7 @@ The baseline ranks public-document summaries by lexical overlap, checks individu
 
 ## Limits
 
-Small corpus; lexical retrieval and exact sentence matching are limited heuristics. Gold relevance labels are evaluation inputs, not available in ordinary production requests. The current dataset has no expected retrieval-miss cases. The semantic and hybrid adapters are experimental and are not integrated into the baseline results. These results do not establish production performance.
+Small corpus; lexical retrieval and exact sentence matching are limited heuristics. Gold relevance labels are evaluation inputs, not available in ordinary production requests. The current dataset has no expected retrieval-miss cases. Optional semantic and hybrid evaluation is integrated but has not yet been validated; baseline results exclude these models. These results do not establish production performance.
 
 ## Next steps
 

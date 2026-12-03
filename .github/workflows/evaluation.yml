@@ -1,0 +1,26 @@
+name: Reproduce evaluation
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  baseline:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m src.run
+      - run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          rows=json.loads(Path("results/run.json").read_text())
+          assert len(rows)==30
+          assert len({r["id"] for r in rows})==30
+          print("Correct:",sum(r["expected"]==r["predicted"] for r in rows))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: python-baseline-results
+          path: results/

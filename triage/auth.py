@@ -7,7 +7,10 @@ def authorize(request: Request, write: bool = False):
     viewer = os.getenv("TRIAGE_VIEWER_TOKEN")
     if not admin and not viewer:
         return
-    token = request.headers.get("Authorization", "").removeprefix("Bearer ")
+    header = request.headers.get("Authorization", "")
+    if not header.startswith("Bearer "):
+        raise HTTPException(403, "Insufficient permissions")
+    token = header[7:]
     if admin and secrets.compare_digest(token, admin):
         return
     if viewer and secrets.compare_digest(token, viewer) and not write:

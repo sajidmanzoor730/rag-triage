@@ -122,6 +122,15 @@ flowchart TD
 
 Hybrid retrieval uses reciprocal rank fusion with a rank constant of 60. The semantic checker evaluates evidence/claim pairs with a default confidence threshold of 0.8; these settings are implementation defaults, not independently calibrated operating points.
 
+## Agent-based diagnostic workflow
+
+A bounded, rule-directed agent connects the retrieval and claim-verification modules to FastAPI. It selects an evidence expansion step when claims remain unsupported, stops after at most two rounds and returns a trace, source evidence and recommended human action. The conversational API stores session state in SQLite and supports why, sources, next and retry follow-ups.
+
+- POST /api/diagnose — question and answer diagnosis, baseline or opt-in semantic NLI.
+- POST /api/chat — start a diagnostic conversation or follow up using a session ID.
+
+See [agent architecture and usage](docs/agent.md). This is a task-oriented conversational workflow, not a generative LLM agent or autonomous remediation system. The existing evaluation scores do not measure agent performance.
+
 ## Operational API
 
 | Method | Endpoint | Purpose |
@@ -177,7 +186,7 @@ The initial hybrid + NLI experiment scored 17/30 (56.7%), below the lexical base
 - **Semantic engine:** MiniLM hybrid retrieval with reciprocal rank fusion and DeBERTa NLI improves classification but does not guarantee factual correctness. Thresholds and token-overlap gating are not independently calibrated; numerical, multi-hop, conflicting or out-of-domain evidence may fail. Three development errors and one holdout error remain.
 - **Retrieval diagnosis:** gold relevant-document IDs are provided by labeled evaluation fixtures; ordinary production requests lack this oracle. A missing labeled source may reflect corpus coverage rather than ranking failure. The holdout retrieval metrics did not improve with semantic mode.
 - **Cost and latency:** model downloads and initialization are excluded from reported case timings. Semantic inference is substantially slower than the baseline; no throughput, load or hardware-generalization claim is made.
-- **Operational scope:** the offline evaluator and local FastAPI incident console are separate paths, not a unified production RAG pipeline. No live customer incidents, tenant isolation, production-scale validation or automatic remediation are claimed.
+- **Operational scope:** the offline evaluator remains separate from operational trace evaluation; the new diagnostic API reuses retrieval and claim-verification code, but does not constitute a production RAG pipeline. No live customer incidents, tenant isolation, production-scale validation or automatic remediation are claimed.
 
 ## Next steps
 

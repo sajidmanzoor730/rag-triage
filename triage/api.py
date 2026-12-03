@@ -89,3 +89,6 @@ def ready():
     except sqlite3.Error:
         raise HTTPException(503, "Storage unavailable")
     return {"status": "ready"}
+
+from triage.agent_api import router as agent_router
+app.include_router(agent_router)

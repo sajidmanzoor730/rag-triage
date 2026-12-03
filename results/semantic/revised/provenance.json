@@ -1,0 +1,7 @@
+{
+  "tested_commit": "b861ba8176671b2532cad6e5a2beee92b4ab3b41",
+  "workflow_run_id": 47069005375,
+  "job_id": 144123301444,
+  "source": "Actual Python runner JSON lines from GitHub Actions logs; reserialized without changing rows or metrics.",
+  "run_url": "https://github.com/sajidmanzoor730/rag-triage/actions/runs/47069005375"
+}

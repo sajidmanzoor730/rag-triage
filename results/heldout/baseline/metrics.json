@@ -1,0 +1,10 @@
+{
+  "split": "heldout",
+  "mode": "baseline",
+  "cases": 20,
+  "accuracy": 0.8,
+  "hit_at_3": 0.75,
+  "mrr": 0.75,
+  "mean_case_ms": 0.04960045000217406,
+  "latency_scope": "retrieval and verification; excludes model loading"
+}

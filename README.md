@@ -19,7 +19,7 @@ A lightweight diagnostic tool for investigating retrieval failures, unsupported 
 **Verdict:** supported · **Diagnosis:** healthy  
 **Reason:** All claims match evidence · **Action:** No remediation required.
 
-From the recorded independent baseline reproduction, case support-01.
+From the recorded Python baseline execution, case support-01 ([run output](results/run.json)).
 
 ## Quick start
 
@@ -56,24 +56,36 @@ The baseline ranks public-document summaries by lexical overlap, checks individu
 
 ## Results
 
-**20/30 correct (66.7%)** on authored documentation-grounded support scenarios. The independent reproduction's aggregate result was confirmed by the actual Python runner in [GitHub Actions run #1](https://github.com/sajidmanzoor730/rag-triage/actions/runs/47049153132), which reported 20 correct classifications. The downloadable workflow artifact contains the Python output; committed JSON is the earlier reproduction.
+**90% development accuracy (27/30) and 95% separate authored holdout accuracy (19/20)** with the revised hybrid retrieval and NLI checker. Both evaluation modes were executed on December 3, 2026 against commit `b861ba8176671b2532cad6e5a2beee92b4ab3b41`. [Baseline CI](https://github.com/sajidmanzoor730/rag-triage/actions/runs/47069005359) and [semantic CI](https://github.com/sajidmanzoor730/rag-triage/actions/runs/47069005375) succeeded. Committed rows and metrics are extracted from actual Python runner logs, not estimated; JSON formatting may differ from the downloadable artifacts.
 
-![Classification results](results/classification.svg)
+| Evaluation | Correct | Accuracy | Hit@3 | MRR | Mean case ms |
+|---|---:|---:|---:|---:|---:|
+| Development baseline | 20/30 | 66.7% | 79.17% | 0.639 | 0.056 |
+| Development revised semantic | 27/30 | 90.0% | 95.83% | 0.875 | 28.075 |
+| Holdout baseline | 16/20 | 80.0% | 75.00% | 0.750 | 0.050 |
+| Holdout revised semantic | 19/20 | 95.0% | 75.00% | 0.750 | 45.955 |
+
+Mean case latency includes retrieval and verification, excludes model loading, and is specific to the CI environment. Hit@3 and MRR include intentionally missing relevant sources in their denominator, but exclude empty-answer cases and cases without relevance labels.
+
+### Recorded evidence
+
+| Evaluation | Predictions | Metrics | Confusion matrix and misses |
+|---|---|---|---|
+| Development baseline | [JSON](results/run.json) | [Metrics](results/metrics.json) | [Summary](results/summary.md) |
+| Development semantic | [JSON](results/semantic/revised/run.json) | [Metrics](results/semantic/revised/metrics.json) | [Summary](results/semantic/revised/summary.md) |
+| Holdout baseline | [JSON](results/heldout/baseline/run.json) | [Metrics](results/heldout/baseline/metrics.json) | [Summary](results/heldout/baseline/summary.md) |
+| Holdout semantic | [JSON](results/heldout/semantic/run.json) | [Metrics](results/heldout/semantic/metrics.json) | [Summary](results/heldout/semantic/summary.md) |
+
+### Remaining semantic errors
 
 | Case | Expected | Predicted |
 |---|---|---|
 | support-03 | contradicted | unsupported |
-| support-08 | contradicted | unsupported |
-| support-12 | contradicted | unsupported |
 | support-16 | healthy | retrieval_miss |
 | support-18 | contradicted | unsupported |
-| support-19 | unsupported | retrieval_miss |
-| support-22 | contradicted | unsupported |
-| support-24 | unsupported | retrieval_miss |
-| support-27 | contradicted | retrieval_miss |
-| support-28 | healthy | retrieval_miss |
+| holdout-09 | unsupported | contradicted |
 
-[Full run output](results/run.json) · [Confusion matrix](results/summary.md) · [Evaluation methodology](docs/evaluation-methodology.md)
+The baseline misses all six development contradictions and all four holdout contradictions. The revised semantic checker detects four of six and four of four respectively, but falsely labels one unsupported holdout claim as contradicted. See [evaluation methodology](docs/evaluation-methodology.md) for dataset construction and boundaries.
 
 ## System architecture
 
@@ -138,7 +150,7 @@ This is an example fault injection, not a captured production incident. The inci
 src/                  Offline retrieval, verification and classification
 triage/               Trace diagnostics, API, local probe and dashboard
 data/                 Documentation corpus and labeled evaluation cases
-results/              Recorded baseline outputs and visualization
+results/              Recorded baseline, semantic and holdout outputs
 tests/                Regression and API tests
 docs/                 Architecture, runbook and evaluation methodology
 .github/workflows/    Tests and reproducible evaluation
@@ -148,7 +160,7 @@ docs/                 Architecture, runbook and evaluation methodology
 
 The baseline evaluation contains 30 authored documentation-grounded cases. Each case includes a question, answer, relevant document identifiers and expected failure category. The runner records ranked evidence, sentence verdicts, predicted category, reason and remediation. The confusion matrix and per-class metrics expose errors that aggregate accuracy can hide.
 
-The verified baseline achieved 20/30 correct classifications; all 12 tests passed in the associated CI run. Contradiction recall was zero on the six expected contradiction cases, so the baseline should not be treated as a dependable contradiction detector. Semantic evaluation is a separate experiment, and its verified results show a regression.
+The development set informed semantic checker revision; the 20-case holdout uses six separate documentation summaries and includes four intentionally absent-source cases. Both modes were evaluated on both sets. All four result directories include per-case predictions, metrics, confusion matrices, class-level precision/recall/F1 and provenance. The baseline remains the default for deterministic, low-cost reproduction.
 
 ## Security and deployment boundaries
 
@@ -156,23 +168,20 @@ The console is designed for local use. Docker Compose binds to loopback. The API
 
 ## Comparative model evaluation
 
-| Mode | Correct | Accuracy |
-|---|---:|---:|
-| Lexical + exact matching | 20/30 | 66.7% |
-| Hybrid + NLI (initial) | 17/30 | 56.7% |
-| Hybrid + NLI (revised development set) | 27/30 | 90.0% |
-
-The semantic experiment completed successfully but regressed by 10 percentage points. The deterministic baseline remains the default. See [semantic output](results/semantic/run.json), [error analysis](results/semantic/summary.md) and [CI evidence](https://github.com/sajidmanzoor730/rag-triage/actions/runs/47064385996).
-
-The revised checker improved development-set accuracy to 90%; [recorded output](results/semantic/revised/run.json) and [error analysis](results/semantic/revised/summary.md). The same cases informed the revision, so this is not held-out performance.
+The initial hybrid + NLI experiment scored 17/30 (56.7%), below the lexical baseline of 20/30 (66.7%). Its [historical output](results/semantic/run.json), [summary](results/semantic/summary.md) and [CI run](https://github.com/sajidmanzoor730/rag-triage/actions/runs/47064385996) are preserved. The revised checker improved development classification to 27/30 (90%) and scored 19/20 (95%) on the separately authored holdout. The initial semantic experiment was not evaluated on that holdout.
 
 ## Limits
 
-Small corpus; lexical retrieval and exact sentence matching are limited heuristics. Gold relevance labels are evaluation inputs, not available in ordinary production requests. The current dataset has no expected retrieval-miss cases. The initial semantic experiment underperformed the baseline; the revised checker improved the development-set score. These results do not establish production performance.
+- **Dataset size and independence:** 30 development cases and 20 separately authored holdout cases over small Python documentation-summary corpora. The development cases informed revision. The holdout was frozen before initial evaluation, but is not independently collected, representative production traffic or a third-party benchmark. Small class counts make recall estimates uncertain.
+- **Baseline:** lexical ranking and normalized exact sentence matching remain intentionally simple and miss paraphrased contradictions.
+- **Semantic engine:** MiniLM hybrid retrieval with reciprocal rank fusion and DeBERTa NLI improves classification but does not guarantee factual correctness. Thresholds and token-overlap gating are not independently calibrated; numerical, multi-hop, conflicting or out-of-domain evidence may fail. Three development errors and one holdout error remain.
+- **Retrieval diagnosis:** gold relevant-document IDs are provided by labeled evaluation fixtures; ordinary production requests lack this oracle. A missing labeled source may reflect corpus coverage rather than ranking failure. The holdout retrieval metrics did not improve with semantic mode.
+- **Cost and latency:** model downloads and initialization are excluded from reported case timings. Semantic inference is substantially slower than the baseline; no throughput, load or hardware-generalization claim is made.
+- **Operational scope:** the offline evaluator and local FastAPI incident console are separate paths, not a unified production RAG pipeline. No live customer incidents, tenant isolation, production-scale validation or automatic remediation are claimed.
 
 ## Next steps
 
-A separate 20-case authored holdout with six new documentation summaries is now included. Run `python -m src.run --split heldout` and `python -m src.run --mode semantic --split heldout`. Its CI results, including retrieval quality and latency, must be reviewed separately before release. No independent third-party benchmark is claimed.
+Expand independently sourced evaluation coverage, test numerical and conflicting-evidence cases, calibrate verification thresholds on a separate validation split, and evaluate latency including cold start. Preserve the existing holdout as a historical benchmark; do not tune on its errors and then describe it as unseen evaluation.
 
 ## Operational console
 

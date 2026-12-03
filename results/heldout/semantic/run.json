@@ -1,0 +1,785 @@
+[
+  {
+    "id": "holdout-01",
+    "query": "CSV DictReader row mapping",
+    "answer": "csv.DictReader maps each row to a dictionary.",
+    "expected": "healthy",
+    "relevant": [
+      "h1"
+    ],
+    "provenance": "new authored evaluation case; not used to tune existing checker",
+    "chunks": [
+      {
+        "id": "h1",
+        "source": "https://docs.python.org/3/library/csv.html",
+        "text": "csv.DictReader maps each row to a dictionary. Files used with csv.reader should be opened with newline=''. csv.writer writes rows to a file-like object.",
+        "score": 0.03278688524590164
+      },
+      {
+        "id": "h6",
+        "source": "https://docs.python.org/3/library/itertools.html",
+        "text": "itertools.chain combines multiple iterables into a single iterator. itertools.islice returns selected items from an iterable. itertools.repeat repeats an object.",
+        "score": 0.016129032258064516
+      },
+      {
+        "id": "h2",
+        "source": "https://docs.python.org/3/library/queue.html",
+        "text": "Queue supports synchronized access by multiple threads. Queue.get blocks by default until an item is available. Queue.task_done indicates that a previously enqueued task is complete.",
+        "score": 0.015873015873015872
+      }
+    ],
+    "verdicts": [
+      {
+        "sentence": "csv.DictReader maps each row to a dictionary.",
+        "verdict": "supported",
+        "source": "h1"
+      }
+    ],
+    "predicted": "healthy",
+    "reason": "All claims match evidence",
+    "fix": "No remediation required."
+  },
+  {
+    "id": "holdout-02",
+    "query": "Queue.get blocking behavior",
+    "answer": "Queue.get blocks by default until an item is available.",
+    "expected": "healthy",
+    "relevant": [
+      "h2"
+    ],
+    "provenance": "new authored evaluation case; not used to tune existing checker",
+    "chunks": [
+      {
+        "id": "h2",
+        "source": "https://docs.python.org/3/library/queue.html",
+        "text": "Queue supports synchronized access by multiple threads. Queue.get blocks by default until an item is available. Queue.task_done indicates that a previously enqueued task is complete.",
+        "score": 0.03278688524590164
+      },
+      {
+        "id": "h6",
+        "source": "https://docs.python.org/3/library/itertools.html",
+        "text": "itertools.chain combines multiple iterables into a single iterator. itertools.islice returns selected items from an iterable. itertools.repeat repeats an object.",
+        "score": 0.016129032258064516
+      },
+      {
+        "id": "h5",
+        "source": "https://docs.python.org/3/library/logging.html",
+        "text": "Logging levels include DEBUG, INFO, WARNING, ERROR and CRITICAL. Logger.exception logs a message with exception information. Handlers send log records to destinations.",
+        "score": 0.015873015873015872
+      }
+    ],
+    "verdicts": [
+      {
+        "sentence": "Queue.get blocks by default until an item is available.",
+        "verdict": "supported",
+        "source": "h2"
+      }
+    ],
+    "predicted": "healthy",
+    "reason": "All claims match evidence",
+    "fix": "No remediation required."
+  },
+  {
+    "id": "holdout-03",
+    "query": "Decimal context precision",
+    "answer": "The decimal context controls precision.",
+    "expected": "healthy",
+    "relevant": [
+      "h3"
+    ],
+    "provenance": "new authored evaluation case; not used to tune existing checker",
+    "chunks": [
+      {
+        "id": "h3",
+        "source": "https://docs.python.org/3/library/decimal.html",
+        "text": "Decimal supports exact decimal arithmetic. Decimal constructed from a float preserves the exact binary floating-point value. The decimal context controls precision.",
+        "score": 0.03278688524590164
+      },
+      {
+        "id": "h4",
+        "source": "https://docs.python.org/3/library/tempfile.html",
+        "text": "TemporaryDirectory can be used as a context manager. TemporaryDirectory removes the directory and its contents on cleanup. NamedTemporaryFile has a visible name in the file system.",
+        "score": 0.03200204813108039
+      },
+      {
+        "id": "h5",
+        "source": "https://docs.python.org/3/library/logging.html",
+        "text": "Logging levels include DEBUG, INFO, WARNING, ERROR and CRITICAL. Logger.exception logs a message with exception information. Handlers send log records to destinations.",
+        "score": 0.016129032258064516
+      }
+    ],
+    "verdicts": [
+      {
+        "sentence": "The decimal context controls precision.",
+        "verdict": "supported",
+        "source": "h3"
+      }
+    ],
+    "predicted": "healthy",
+    "reason": "All claims match evidence",
+    "fix": "No remediation required."
+  },
+  {
+    "id": "holdout-04",
+    "query": "TemporaryDirectory cleanup",
+    "answer": "TemporaryDirectory removes the directory and its contents on cleanup.",
+    "expected": "healthy",
+    "relevant": [
+      "h4"
+    ],
+    "provenance": "new authored evaluation case; not used to tune existing checker",
+    "chunks": [
+      {
+        "id": "h4",
+        "source": "https://docs.python.org/3/library/tempfile.html",
+        "text": "TemporaryDirectory can be used as a context manager. TemporaryDirectory removes the directory and its contents on cleanup. NamedTemporaryFile has a visible name in the file system.",
+        "score": 0.03278688524590164
+      },
+      {
+        "id": "h5",
+        "source": "https://docs.python.org/3/library/logging.html",
+        "text": "Logging levels include DEBUG, INFO, WARNING, ERROR and CRITICAL. Logger.exception logs a message with exception information. Handlers send log records to destinations.",
+        "score": 0.016129032258064516
+      },
+      {
+        "id": "h6",
+        "source": "https://docs.python.org/3/library/itertools.html",
+        "text": "itertools.chain combines multiple iterables into a single iterator. itertools.islice returns selected items from an iterable. itertools.repeat repeats an object.",
+        "score": 0.015873015873015872
+      }
+    ],
+    "verdicts": [
+      {
+        "sentence": "TemporaryDirectory removes the directory and its contents on cleanup.",
+        "verdict": "supported",
+        "source": "h4"
+      }
+    ],
+    "predicted": "healthy",
+    "reason": "All claims match evidence",
+    "fix": "No remediation required."
+  },
+  {
+    "id": "holdout-05",
+    "query": "Logger.exception exception information",
+    "answer": "Logger.exception never includes exception information.",
+    "expected": "contradicted",
+    "relevant": [
+      "h5"
+    ],
+    "provenance": "new authored evaluation case; not used to tune existing checker",
+    "chunks": [
+      {
+        "id": "h5",
+        "source": "https://docs.python.org/3/library/logging.html",
+        "text": "Logging levels include DEBUG, INFO, WARNING, ERROR and CRITICAL. Logger.exception logs a message with exception information. Handlers send log records to destinations.",
+        "score": 0.03278688524590164
+      },
+      {
+        "id": "h6",
+        "source": "https://docs.python.org/3/library/itertools.html",
+        "text": "itertools.chain combines multiple iterables into a single iterator. itertools.islice returns selected items from an iterable. itertools.repeat repeats an object.",
+        "score": 0.016129032258064516
+      },
+      {
+        "id": "h3",
+        "source": "https://docs.python.org/3/library/decimal.html",
+        "text": "Decimal supports exact decimal arithmetic. Decimal constructed from a float preserves the exact binary floating-point value. The decimal context controls precision.",
+        "score": 0.015873015873015872
+      }
+    ],
+    "verdicts": [
+      {
+        "sentence": "Logger.exception never includes exception information.",
+        "verdict": "contradicted",
+        "source": "h5",
+        "confidence": 0.9996564388275146
+      }
+    ],
+    "predicted": "contradicted",
+    "reason": "Answer negates evidence",
+    "fix": "Regenerate using evidence."
+  },
+  {
+    "id": "holdout-06",
+    "query": "itertools.chain behavior",
+    "answer": "itertools.chain cannot combine multiple iterables.",
+    "expected": "contradicted",
+    "relevant": [
+      "h6"
+    ],
+    "provenance": "new authored evaluation case; not used to tune existing checker",
+    "chunks": [
+      {
+        "id": "h6",
+        "source": "https://docs.python.org/3/library/itertools.html",
+        "text": "itertools.chain combines multiple iterables into a single iterator. itertools.islice returns selected items from an iterable. itertools.repeat repeats an object.",
+        "score": 0.03278688524590164
+      },
+      {
+        "id": "h2",
+        "source": "https://docs.python.org/3/library/queue.html",
+        "text": "Queue supports synchronized access by multiple threads. Queue.get blocks by default until an item is available. Queue.task_done indicates that a previously enqueued task is complete.",
+        "score": 0.016129032258064516
+      },
+      {
+        "id": "h1",
+        "source": "https://docs.python.org/3/library/csv.html",
+        "text": "csv.DictReader maps each row to a dictionary. Files used with csv.reader should be opened with newline=''. csv.writer writes rows to a file-like object.",
+        "score": 0.015873015873015872
+      }
+    ],
+    "verdicts": [
+      {
+        "sentence": "itertools.chain cannot combine multiple iterables.",
+        "verdict": "contradicted",
+        "source": "h6",
+        "confidence": 0.999439537525177
+      }
+    ],
+    "predicted": "contradicted",
+    "reason": "Answer negates evidence",
+    "fix": "Regenerate using evidence."
+  },
+  {
+    "id": "holdout-07",
+    "query": "Queue.get default blocking",
+    "answer": "Queue.get always returns immediately by default.",
+    "expected": "contradicted",
+    "relevant": [
+      "h2"
+    ],
+    "provenance": "new authored evaluation case; not used to tune existing checker",
+    "chunks": [
+      {
+        "id": "h2",
+        "source": "https://docs.python.org/3/library/queue.html",
+        "text": "Queue supports synchronized access by multiple threads. Queue.get blocks by default until an item is available. Queue.task_done indicates that a previously enqueued task is complete.",
+        "score": 0.03278688524590164
+      },
+      {
+        "id": "h5",
+        "source": "https://docs.python.org/3/library/logging.html",
+        "text": "Logging levels include DEBUG, INFO, WARNING, ERROR and CRITICAL. Logger.exception logs a message with exception information. Handlers send log records to destinations.",
+        "score": 0.016129032258064516
+      },
+      {
+        "id": "h6",
+        "source": "https://docs.python.org/3/library/itertools.html",
+        "text": "itertools.chain combines multiple iterables into a single iterator. itertools.islice returns selected items from an iterable. itertools.repeat repeats an object.",
+        "score": 0.015873015873015872
+      }
+    ],
+    "verdicts": [
+      {
+        "sentence": "Queue.get always returns immediately by default.",
+        "verdict": "contradicted",
+        "source": "h2",
+        "confidence": 0.9985628724098206
+      }
+    ],
+    "predicted": "contradicted",
+    "reason": "Answer negates evidence",
+    "fix": "Regenerate using evidence."
+  },
+  {
+    "id": "holdout-08",
+    "query": "TemporaryDirectory cleanup",
+    "answer": "TemporaryDirectory keeps all files permanently on cleanup.",
+    "expected": "contradicted",
+    "relevant": [
+      "h4"
+    ],
+    "provenance": "new authored evaluation case; not used to tune existing checker",
+    "chunks": [
+      {
+        "id": "h4",
+        "source": "https://docs.python.org/3/library/tempfile.html",
+        "text": "TemporaryDirectory can be used as a context manager. TemporaryDirectory removes the directory and its contents on cleanup. NamedTemporaryFile has a visible name in the file system.",
+        "score": 0.03278688524590164
+      },
+      {
+        "id": "h5",
+        "source": "https://docs.python.org/3/library/logging.html",
+        "text": "Logging levels include DEBUG, INFO, WARNING, ERROR and CRITICAL. Logger.exception logs a message with exception information. Handlers send log records to destinations.",
+        "score": 0.016129032258064516
+      },
+      {
+        "id": "h6",
+        "source": "https://docs.python.org/3/library/itertools.html",
+        "text": "itertools.chain combines multiple iterables into a single iterator. itertools.islice returns selected items from an iterable. itertools.repeat repeats an object.",
+        "score": 0.015873015873015872
+      }
+    ],
+    "verdicts": [
+      {
+        "sentence": "TemporaryDirectory keeps all files permanently on cleanup.",
+        "verdict": "contradicted",
+        "source": "h4",
+        "confidence": 0.9998672008514404
+      }
+    ],
+    "predicted": "contradicted",
+    "reason": "Answer negates evidence",
+    "fix": "Regenerate using evidence."
+  },
+  {
+    "id": "holdout-09",
+    "query": "CSV reader input file",
+    "answer": "csv.reader automatically decrypts encrypted files.",
+    "expected": "unsupported",
+    "relevant": [
+      "h1"
+    ],
+    "provenance": "new authored evaluation case; not used to tune existing checker",
+    "chunks": [
+      {
+        "id": "h1",
+        "source": "https://docs.python.org/3/library/csv.html",
+        "text": "csv.DictReader maps each row to a dictionary. Files used with csv.reader should be opened with newline=''. csv.writer writes rows to a file-like object.",
+        "score": 0.03278688524590164
+      },
+      {
+        "id": "h4",
+        "source": "https://docs.python.org/3/library/tempfile.html",
+        "text": "TemporaryDirectory can be used as a context manager. TemporaryDirectory removes the directory and its contents on cleanup. NamedTemporaryFile has a visible name in the file system.",
+        "score": 0.031754032258064516
+      },
+      {
+        "id": "h6",
+        "source": "https://docs.python.org/3/library/itertools.html",
+        "text": "itertools.chain combines multiple iterables into a single iterator. itertools.islice returns selected items from an iterable. itertools.repeat repeats an object.",
+        "score": 0.016129032258064516
+      }
+    ],
+    "verdicts": [
+      {
+        "sentence": "csv.reader automatically decrypts encrypted files.",
+        "verdict": "contradicted",
+        "source": "h1",
+        "confidence": 0.8062463402748108
+      }
+    ],
+    "predicted": "contradicted",
+    "reason": "Answer negates evidence",
+    "fix": "Regenerate using evidence."
+  },
+  {
+    "id": "holdout-10",
+    "query": "Decimal context precision",
+    "answer": "Decimal automatically synchronizes precision across separate machines.",
+    "expected": "unsupported",
+    "relevant": [
+      "h3"
+    ],
+    "provenance": "new authored evaluation case; not used to tune existing checker",
+    "chunks": [
+      {
+        "id": "h3",
+        "source": "https://docs.python.org/3/library/decimal.html",
+        "text": "Decimal supports exact decimal arithmetic. Decimal constructed from a float preserves the exact binary floating-point value. The decimal context controls precision.",
+        "score": 0.03278688524590164
+      },
+      {
+        "id": "h4",
+        "source": "https://docs.python.org/3/library/tempfile.html",
+        "text": "TemporaryDirectory can be used as a context manager. TemporaryDirectory removes the directory and its contents on cleanup. NamedTemporaryFile has a visible name in the file system.",
+        "score": 0.03200204813108039
+      },
+      {
+        "id": "h5",
+        "source": "https://docs.python.org/3/library/logging.html",
+        "text": "Logging levels include DEBUG, INFO, WARNING, ERROR and CRITICAL. Logger.exception logs a message with exception information. Handlers send log records to destinations.",
+        "score": 0.016129032258064516
+      }
+    ],
+    "verdicts": [
+      {
+        "sentence": "Decimal automatically synchronizes precision across separate machines.",
+        "verdict": "unsupported",
+        "source": null
+      }
+    ],
+    "predicted": "unsupported",
+    "reason": "Claim not verified by retrieved evidence",
+    "fix": "Abstain or retrieve stronger evidence."
+  },
+  {
+    "id": "holdout-11",
+    "query": "Logging handler destinations",
+    "answer": "Handlers automatically send logs to every cloud provider.",
+    "expected": "unsupported",
+    "relevant": [
+      "h5"
+    ],
+    "provenance": "new authored evaluation case; not used to tune existing checker",
+    "chunks": [
+      {
+        "id": "h5",
+        "source": "https://docs.python.org/3/library/logging.html",
+        "text": "Logging levels include DEBUG, INFO, WARNING, ERROR and CRITICAL. Logger.exception logs a message with exception information. Handlers send log records to destinations.",
+        "score": 0.03278688524590164
+      },
+      {
+        "id": "h4",
+        "source": "https://docs.python.org/3/library/tempfile.html",
+        "text": "TemporaryDirectory can be used as a context manager. TemporaryDirectory removes the directory and its contents on cleanup. NamedTemporaryFile has a visible name in the file system.",
+        "score": 0.016129032258064516
+      },
+      {
+        "id": "h2",
+        "source": "https://docs.python.org/3/library/queue.html",
+        "text": "Queue supports synchronized access by multiple threads. Queue.get blocks by default until an item is available. Queue.task_done indicates that a previously enqueued task is complete.",
+        "score": 0.015873015873015872
+      }
+    ],
+    "verdicts": [
+      {
+        "sentence": "Handlers automatically send logs to every cloud provider.",
+        "verdict": "unsupported",
+        "source": null
+      }
+    ],
+    "predicted": "unsupported",
+    "reason": "Claim not verified by retrieved evidence",
+    "fix": "Abstain or retrieve stronger evidence."
+  },
+  {
+    "id": "holdout-12",
+    "query": "itertools.repeat objects",
+    "answer": "itertools.repeat compresses repeated objects on disk.",
+    "expected": "unsupported",
+    "relevant": [
+      "h6"
+    ],
+    "provenance": "new authored evaluation case; not used to tune existing checker",
+    "chunks": [
+      {
+        "id": "h6",
+        "source": "https://docs.python.org/3/library/itertools.html",
+        "text": "itertools.chain combines multiple iterables into a single iterator. itertools.islice returns selected items from an iterable. itertools.repeat repeats an object.",
+        "score": 0.03278688524590164
+      },
+      {
+        "id": "h2",
+        "source": "https://docs.python.org/3/library/queue.html",
+        "text": "Queue supports synchronized access by multiple threads. Queue.get blocks by default until an item is available. Queue.task_done indicates that a previously enqueued task is complete.",
+        "score": 0.016129032258064516
+      },
+      {
+        "id": "h1",
+        "source": "https://docs.python.org/3/library/csv.html",
+        "text": "csv.DictReader maps each row to a dictionary. Files used with csv.reader should be opened with newline=''. csv.writer writes rows to a file-like object.",
+        "score": 0.015873015873015872
+      }
+    ],
+    "verdicts": [
+      {
+        "sentence": "itertools.repeat compresses repeated objects on disk.",
+        "verdict": "unsupported",
+        "source": null
+      }
+    ],
+    "predicted": "unsupported",
+    "reason": "Claim not verified by retrieved evidence",
+    "fix": "Abstain or retrieve stronger evidence."
+  },
+  {
+    "id": "holdout-13",
+    "query": "How does SSL certificate verification work?",
+    "answer": "SSL validates a certificate chain.",
+    "expected": "retrieval_miss",
+    "relevant": [
+      "missing-ssl"
+    ],
+    "provenance": "new authored evaluation case; not used to tune existing checker",
+    "chunks": [
+      {
+        "id": "h3",
+        "source": "https://docs.python.org/3/library/decimal.html",
+        "text": "Decimal supports exact decimal arithmetic. Decimal constructed from a float preserves the exact binary floating-point value. The decimal context controls precision.",
+        "score": 0.01639344262295082
+      },
+      {
+        "id": "h6",
+        "source": "https://docs.python.org/3/library/itertools.html",
+        "text": "itertools.chain combines multiple iterables into a single iterator. itertools.islice returns selected items from an iterable. itertools.repeat repeats an object.",
+        "score": 0.016129032258064516
+      },
+      {
+        "id": "h2",
+        "source": "https://docs.python.org/3/library/queue.html",
+        "text": "Queue supports synchronized access by multiple threads. Queue.get blocks by default until an item is available. Queue.task_done indicates that a previously enqueued task is complete.",
+        "score": 0.015873015873015872
+      }
+    ],
+    "verdicts": [
+      {
+        "sentence": "SSL validates a certificate chain.",
+        "verdict": "contradicted",
+        "source": "h6",
+        "confidence": 0.9880026578903198
+      }
+    ],
+    "predicted": "retrieval_miss",
+    "reason": "Relevant evidence absent",
+    "fix": "Improve retrieval or corpus coverage."
+  },
+  {
+    "id": "holdout-14",
+    "query": "How do I configure asyncio task groups?",
+    "answer": "Task groups manage related asynchronous tasks.",
+    "expected": "retrieval_miss",
+    "relevant": [
+      "missing-asyncio"
+    ],
+    "provenance": "new authored evaluation case; not used to tune existing checker",
+    "chunks": [
+      {
+        "id": "h2",
+        "source": "https://docs.python.org/3/library/queue.html",
+        "text": "Queue supports synchronized access by multiple threads. Queue.get blocks by default until an item is available. Queue.task_done indicates that a previously enqueued task is complete.",
+        "score": 0.03278688524590164
+      },
+      {
+        "id": "h4",
+        "source": "https://docs.python.org/3/library/tempfile.html",
+        "text": "TemporaryDirectory can be used as a context manager. TemporaryDirectory removes the directory and its contents on cleanup. NamedTemporaryFile has a visible name in the file system.",
+        "score": 0.016129032258064516
+      },
+      {
+        "id": "h1",
+        "source": "https://docs.python.org/3/library/csv.html",
+        "text": "csv.DictReader maps each row to a dictionary. Files used with csv.reader should be opened with newline=''. csv.writer writes rows to a file-like object.",
+        "score": 0.015873015873015872
+      }
+    ],
+    "verdicts": [
+      {
+        "sentence": "Task groups manage related asynchronous tasks.",
+        "verdict": "unsupported",
+        "source": null
+      }
+    ],
+    "predicted": "retrieval_miss",
+    "reason": "Relevant evidence absent",
+    "fix": "Improve retrieval or corpus coverage."
+  },
+  {
+    "id": "holdout-15",
+    "query": "How do I calculate a median with statistics?",
+    "answer": "Median is the middle value.",
+    "expected": "retrieval_miss",
+    "relevant": [
+      "missing-statistics"
+    ],
+    "provenance": "new authored evaluation case; not used to tune existing checker",
+    "chunks": [
+      {
+        "id": "h3",
+        "source": "https://docs.python.org/3/library/decimal.html",
+        "text": "Decimal supports exact decimal arithmetic. Decimal constructed from a float preserves the exact binary floating-point value. The decimal context controls precision.",
+        "score": 0.032018442622950824
+      },
+      {
+        "id": "h5",
+        "source": "https://docs.python.org/3/library/logging.html",
+        "text": "Logging levels include DEBUG, INFO, WARNING, ERROR and CRITICAL. Logger.exception logs a message with exception information. Handlers send log records to destinations.",
+        "score": 0.03200204813108039
+      },
+      {
+        "id": "h1",
+        "source": "https://docs.python.org/3/library/csv.html",
+        "text": "csv.DictReader maps each row to a dictionary. Files used with csv.reader should be opened with newline=''. csv.writer writes rows to a file-like object.",
+        "score": 0.031544957774465976
+      }
+    ],
+    "verdicts": [
+      {
+        "sentence": "Median is the middle value.",
+        "verdict": "contradicted",
+        "source": "h3",
+        "confidence": 0.9648019075393677
+      }
+    ],
+    "predicted": "retrieval_miss",
+    "reason": "Relevant evidence absent",
+    "fix": "Improve retrieval or corpus coverage."
+  },
+  {
+    "id": "holdout-16",
+    "query": "How do I parse command line arguments?",
+    "answer": "ArgumentParser parses command line arguments.",
+    "expected": "retrieval_miss",
+    "relevant": [
+      "missing-argparse"
+    ],
+    "provenance": "new authored evaluation case; not used to tune existing checker",
+    "chunks": [
+      {
+        "id": "h1",
+        "source": "https://docs.python.org/3/library/csv.html",
+        "text": "csv.DictReader maps each row to a dictionary. Files used with csv.reader should be opened with newline=''. csv.writer writes rows to a file-like object.",
+        "score": 0.01639344262295082
+      },
+      {
+        "id": "h6",
+        "source": "https://docs.python.org/3/library/itertools.html",
+        "text": "itertools.chain combines multiple iterables into a single iterator. itertools.islice returns selected items from an iterable. itertools.repeat repeats an object.",
+        "score": 0.016129032258064516
+      },
+      {
+        "id": "h5",
+        "source": "https://docs.python.org/3/library/logging.html",
+        "text": "Logging levels include DEBUG, INFO, WARNING, ERROR and CRITICAL. Logger.exception logs a message with exception information. Handlers send log records to destinations.",
+        "score": 0.015873015873015872
+      }
+    ],
+    "verdicts": [
+      {
+        "sentence": "ArgumentParser parses command line arguments.",
+        "verdict": "unsupported",
+        "source": null
+      }
+    ],
+    "predicted": "retrieval_miss",
+    "reason": "Relevant evidence absent",
+    "fix": "Improve retrieval or corpus coverage."
+  },
+  {
+    "id": "holdout-17",
+    "query": "Queue.task_done",
+    "answer": "",
+    "expected": "empty_answer",
+    "relevant": [
+      "h2"
+    ],
+    "provenance": "new authored evaluation case; not used to tune existing checker",
+    "chunks": [
+      {
+        "id": "h2",
+        "source": "https://docs.python.org/3/library/queue.html",
+        "text": "Queue supports synchronized access by multiple threads. Queue.get blocks by default until an item is available. Queue.task_done indicates that a previously enqueued task is complete.",
+        "score": 0.03278688524590164
+      },
+      {
+        "id": "h6",
+        "source": "https://docs.python.org/3/library/itertools.html",
+        "text": "itertools.chain combines multiple iterables into a single iterator. itertools.islice returns selected items from an iterable. itertools.repeat repeats an object.",
+        "score": 0.016129032258064516
+      },
+      {
+        "id": "h1",
+        "source": "https://docs.python.org/3/library/csv.html",
+        "text": "csv.DictReader maps each row to a dictionary. Files used with csv.reader should be opened with newline=''. csv.writer writes rows to a file-like object.",
+        "score": 0.015873015873015872
+      }
+    ],
+    "verdicts": [],
+    "predicted": "empty_answer",
+    "reason": "No answer sentences",
+    "fix": "Inspect generation output."
+  },
+  {
+    "id": "holdout-18",
+    "query": "NamedTemporaryFile name",
+    "answer": "",
+    "expected": "empty_answer",
+    "relevant": [
+      "h4"
+    ],
+    "provenance": "new authored evaluation case; not used to tune existing checker",
+    "chunks": [
+      {
+        "id": "h4",
+        "source": "https://docs.python.org/3/library/tempfile.html",
+        "text": "TemporaryDirectory can be used as a context manager. TemporaryDirectory removes the directory and its contents on cleanup. NamedTemporaryFile has a visible name in the file system.",
+        "score": 0.03278688524590164
+      },
+      {
+        "id": "h1",
+        "source": "https://docs.python.org/3/library/csv.html",
+        "text": "csv.DictReader maps each row to a dictionary. Files used with csv.reader should be opened with newline=''. csv.writer writes rows to a file-like object.",
+        "score": 0.016129032258064516
+      },
+      {
+        "id": "h3",
+        "source": "https://docs.python.org/3/library/decimal.html",
+        "text": "Decimal supports exact decimal arithmetic. Decimal constructed from a float preserves the exact binary floating-point value. The decimal context controls precision.",
+        "score": 0.015873015873015872
+      }
+    ],
+    "verdicts": [],
+    "predicted": "empty_answer",
+    "reason": "No answer sentences",
+    "fix": "Inspect generation output."
+  },
+  {
+    "id": "holdout-19",
+    "query": "Logging levels",
+    "answer": "",
+    "expected": "empty_answer",
+    "relevant": [
+      "h5"
+    ],
+    "provenance": "new authored evaluation case; not used to tune existing checker",
+    "chunks": [
+      {
+        "id": "h5",
+        "source": "https://docs.python.org/3/library/logging.html",
+        "text": "Logging levels include DEBUG, INFO, WARNING, ERROR and CRITICAL. Logger.exception logs a message with exception information. Handlers send log records to destinations.",
+        "score": 0.03278688524590164
+      },
+      {
+        "id": "h3",
+        "source": "https://docs.python.org/3/library/decimal.html",
+        "text": "Decimal supports exact decimal arithmetic. Decimal constructed from a float preserves the exact binary floating-point value. The decimal context controls precision.",
+        "score": 0.016129032258064516
+      },
+      {
+        "id": "h6",
+        "source": "https://docs.python.org/3/library/itertools.html",
+        "text": "itertools.chain combines multiple iterables into a single iterator. itertools.islice returns selected items from an iterable. itertools.repeat repeats an object.",
+        "score": 0.015873015873015872
+      }
+    ],
+    "verdicts": [],
+    "predicted": "empty_answer",
+    "reason": "No answer sentences",
+    "fix": "Inspect generation output."
+  },
+  {
+    "id": "holdout-20",
+    "query": "CSV writer rows",
+    "answer": "",
+    "expected": "empty_answer",
+    "relevant": [
+      "h1"
+    ],
+    "provenance": "new authored evaluation case; not used to tune existing checker",
+    "chunks": [
+      {
+        "id": "h1",
+        "source": "https://docs.python.org/3/library/csv.html",
+        "text": "csv.DictReader maps each row to a dictionary. Files used with csv.reader should be opened with newline=''. csv.writer writes rows to a file-like object.",
+        "score": 0.03278688524590164
+      },
+      {
+        "id": "h5",
+        "source": "https://docs.python.org/3/library/logging.html",
+        "text": "Logging levels include DEBUG, INFO, WARNING, ERROR and CRITICAL. Logger.exception logs a message with exception information. Handlers send log records to destinations.",
+        "score": 0.016129032258064516
+      },
+      {
+        "id": "h6",
+        "source": "https://docs.python.org/3/library/itertools.html",
+        "text": "itertools.chain combines multiple iterables into a single iterator. itertools.islice returns selected items from an iterable. itertools.repeat repeats an object.",
+        "score": 0.015873015873015872
+      }
+    ],
+    "verdicts": [],
+    "predicted": "empty_answer",
+    "reason": "No answer sentences",
+    "fix": "Inspect generation output."
+  }
+]

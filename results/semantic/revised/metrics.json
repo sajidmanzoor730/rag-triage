@@ -1,0 +1,10 @@
+{
+  "split": "development",
+  "mode": "semantic",
+  "cases": 30,
+  "accuracy": 0.9,
+  "hit_at_3": 0.9583333333333334,
+  "mrr": 0.875,
+  "mean_case_ms": 28.074906466675504,
+  "latency_scope": "retrieval and verification; excludes model loading"
+}

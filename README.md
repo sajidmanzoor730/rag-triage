@@ -152,16 +152,19 @@ The verified baseline achieved 20/30 correct classifications; all 12 tests passe
 
 ## Security and deployment boundaries
 
-The console is designed for local use. Docker Compose binds to loopback. The API does not yet enforce authentication or tenant isolation. Do not expose it directly to the internet or submit confidential customer traces. The optional local probe imports trusted target code and does not automatically apply remediation. See [SECURITY.md](SECURITY.md) and the [runbook](docs/runbook.md).
+The console is designed for local use. Docker Compose binds to loopback. The API supports optional bearer-token admin/viewer authorization when tokens are configured; it does not enforce tenant isolation. The dashboard and probe require further token integration for authenticated mode. Do not expose it directly to the internet or submit confidential customer traces. The optional local probe imports trusted target code and does not automatically apply remediation. See [SECURITY.md](SECURITY.md) and the [runbook](docs/runbook.md).
 
 ## Comparative model evaluation
 
 | Mode | Correct | Accuracy |
 |---|---:|---:|
 | Lexical + exact matching | 20/30 | 66.7% |
-| Hybrid + NLI | 17/30 | 56.7% |
+| Hybrid + NLI (initial) | 17/30 | 56.7% |
+| Hybrid + NLI (revised development set) | 27/30 | 90.0% |
 
 The semantic experiment completed successfully but regressed by 10 percentage points. The deterministic baseline remains the default. See [semantic output](results/semantic/run.json), [error analysis](results/semantic/summary.md) and [CI evidence](https://github.com/sajidmanzoor730/rag-triage/actions/runs/47064385996).
+
+The revised checker improved development-set accuracy to 90%; [recorded output](results/semantic/revised/run.json) and [error analysis](results/semantic/revised/summary.md). The same cases informed the revision, so this is not held-out performance.
 
 ## Limits
 

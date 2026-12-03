@@ -6,10 +6,11 @@ from pathlib import Path
 from datetime import datetime, timezone
 from uuid import uuid4
 from typing import Literal
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException, Query, Request
 from fastapi.responses import HTMLResponse
 from pydantic import BaseModel, Field
 from triage.engine import diagnose, evaluate
+from triage.auth import authorize
 
 app = FastAPI(title="RAG Triage", version="0.1.0")
 
@@ -35,7 +36,8 @@ def health():
     return {"status": "ok"}
 
 @app.post("/api/incidents")
-def create(trace: Trace):
+def create(trace: Trace, request: Request):
+    authorize(request, write=True)
     data = trace.model_dump()
     record = {"id": str(uuid4()), "created_at": datetime.now(timezone.utc).isoformat(), "trace": data, "findings": diagnose(data), "status": "open", "history": []}
     with closing(db()) as conn, conn:
@@ -43,13 +45,14 @@ def create(trace: Trace):
     return record
 
 @app.get("/api/incidents")
-def incidents():
+def incidents(request: Request):
+    authorize(request)
     with closing(db()) as conn:
         return [json.loads(r[0]) for r in conn.execute("SELECT payload FROM incidents ORDER BY rowid DESC LIMIT 200")]
 
 @app.get("/api/metrics")
-def metrics():
-    rows = incidents()
+def metrics(request: Request):
+    rows = incidents(request)
     return {s: evaluate([r["trace"] for r in rows if r["trace"]["source"] == s]) for s in ("simulated", "measured")}
 
 @app.get("/", response_class=HTMLResponse)
@@ -61,7 +64,8 @@ class Transition(BaseModel):
     note: str = Field(min_length=1, max_length=1000)
 
 @app.patch("/api/incidents/{incident_id}")
-def transition(incident_id: str, change: Transition):
+def transition(incident_id: str, change: Transition, request: Request):
+    authorize(request, write=True)
     allowed = {"open": {"investigating"}, "investigating": {"resolved", "open"}, "resolved": {"open"}}
     with closing(db()) as conn, conn:
         conn.execute("BEGIN IMMEDIATE")

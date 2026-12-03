@@ -1,0 +1,28 @@
+name: Semantic HTTP integration
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'triage/**'
+      - 'src/**'
+      - 'data/**'
+      - 'requirements-probe.txt'
+      - 'scripts/semantic_http_smoke.py'
+      - '.github/workflows/semantic-http.yml'
+permissions:
+  contents: read
+jobs:
+  integration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r requirements-probe.txt
+      - run: python scripts/semantic_http_smoke.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: semantic-http-results
+          path: results/agent-http/run.json

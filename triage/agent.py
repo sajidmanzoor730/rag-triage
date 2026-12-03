@@ -36,7 +36,7 @@ def investigate(query, answer, mode="baseline"):
             with _model_lock:
                 retriever, checker = models()
                 docs = retriever.retrieve(query, k)
-                verdicts = [checker.check(s, docs) for s in re.split(r"(?<=[.!?])\\s+", answer.strip()) if s]
+                verdicts = [checker.check(s, docs) for s in re.split(r"(?<=[.!?])\s+", answer.strip()) if s]
         else:
             docs = retrieve(query, corpus(), k)
             verdicts = check(answer, docs)

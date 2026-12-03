@@ -30,8 +30,6 @@ python -m src.run
 
 Run tests with `python -m pytest -q`.
 
-Optional semantic evaluation: install `requirements-probe.txt` and run `python -m src.run --mode semantic`. This downloads public models and writes separate results.
-
 Optional semantic evaluation (requires model downloads): `pip install -r requirements-probe.txt` then `python -m src.run --mode semantic`. This mode is not yet benchmarked.
 
 ## How it works
@@ -76,6 +74,85 @@ The baseline ranks public-document summaries by lexical overlap, checks individu
 | support-28 | healthy | retrieval_miss |
 
 [Full run output](results/run.json) · [Confusion matrix](results/summary.md) · [Evaluation methodology](docs/evaluation-methodology.md)
+
+## System architecture
+
+The repository separates offline answer evaluation from operational incident triage. The two paths share a troubleshooting objective but are not yet a unified production pipeline.
+
+```mermaid
+flowchart TD
+ subgraph Offline evaluation
+ D[Public documentation corpus] --> R[Lexical or hybrid retrieval]
+ Q[Labeled question and answer] --> R
+ R --> V[Sentence matching or NLI]
+ Q --> V
+ V --> C[Failure classification]
+ C --> O[JSON and evaluation metrics]
+ end
+ subgraph Operational triage
+ T[Trusted local probe or trace] --> A[FastAPI]
+ A --> E[Diagnostic rules]
+ E --> S[(SQLite)]
+ S --> M[Metrics and incident dashboard]
+ end
+```
+
+### Engineering decisions
+
+| Component | Implementation | Rationale and trade-off |
+|---|---|---|
+| Baseline retrieval | Token overlap, deterministic ranking | Cheap and reproducible; weak on paraphrases |
+| Hybrid retrieval | MiniLM embeddings and reciprocal rank fusion | Combines semantic and lexical ranks without assuming comparable raw scores |
+| Claim verification | Exact normalized sentence matching or DeBERTa NLI | Baseline is explainable; NLI can handle paraphrases but introduces model uncertainty |
+| Classification | Ordered rules with evidence and remediation | Predictable precedence; gold relevance is available only in labeled evaluation |
+| Persistence | SQLite transactions | Simple local deployment; not intended for distributed write-heavy workloads |
+| Serving | FastAPI and Pydantic | Typed trace validation and interactive API documentation |
+
+Hybrid retrieval uses reciprocal rank fusion with a rank constant of 60. The semantic checker evaluates evidence/claim pairs with a default confidence threshold of 0.8; these settings are implementation defaults, not independently calibrated operating points.
+
+## Operational API
+
+| Method | Endpoint | Purpose |
+|---|---|---|
+| GET | /health | Process health |
+| GET | /ready | Storage readiness |
+| POST | /api/incidents | Validate trace and generate findings |
+| GET | /api/incidents | List up to 200 recent incidents |
+| PATCH | /api/incidents/{incident_id} | Record a lifecycle transition and note |
+| GET | /api/metrics | Separate measured and simulated trace metrics |
+| GET | /docs | Interactive OpenAPI documentation |
+
+Start the console with Docker Compose, then submit a deliberately degraded example trace:
+
+```bash
+curl -X POST http://127.0.0.1:8000/api/incidents \\
+  -H 'Content-Type: application/json' \\
+  -d '{"query":"Reset account access","retrieved_ids":[0],"expected_ids":[1],"corpus_size":3,"latency_ms":1200,"source":"simulated"}'
+```
+
+This is an example fault injection, not a captured production incident. The incident workflow supports open, investigating and resolved states; invalid transitions return HTTP 409. State updates and audit notes are persisted transactionally.
+
+## Repository layout
+
+```text
+src/                  Offline retrieval, verification and classification
+triage/               Trace diagnostics, API, local probe and dashboard
+data/                 Documentation corpus and labeled evaluation cases
+results/              Recorded baseline outputs and visualization
+tests/                Regression and API tests
+docs/                 Architecture, runbook and evaluation methodology
+.github/workflows/    Tests and reproducible evaluation
+```
+
+## Evaluation and reproducibility
+
+The baseline evaluation contains 30 authored documentation-grounded cases. Each case includes a question, answer, relevant document identifiers and expected failure category. The runner records ranked evidence, sentence verdicts, predicted category, reason and remediation. The confusion matrix and per-class metrics expose errors that aggregate accuracy can hide.
+
+The verified baseline achieved 20/30 correct classifications; all 12 tests passed in the associated CI run. Contradiction recall was zero on the six expected contradiction cases, so the baseline should not be treated as a dependable contradiction detector. Semantic evaluation is a separate experiment, not an improvement claim until its results are verified.
+
+## Security and deployment boundaries
+
+The console is designed for local use. Docker Compose binds to loopback. The API does not yet enforce authentication or tenant isolation. Do not expose it directly to the internet or submit confidential customer traces. The optional local probe imports trusted target code and does not automatically apply remediation. See [SECURITY.md](SECURITY.md) and the [runbook](docs/runbook.md).
 
 ## Limits
 

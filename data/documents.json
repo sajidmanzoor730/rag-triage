@@ -1,0 +1,32 @@
+[
+  {
+    "id": "d1",
+    "source": "https://docs.python.org/3/library/pathlib.html",
+    "text": "Path.exists checks whether a path exists. Path.mkdir creates a directory."
+  },
+  {
+    "id": "d2",
+    "source": "https://docs.python.org/3/library/json.html",
+    "text": "json.loads decodes a JSON string. json.dumps serializes an object to a JSON string."
+  },
+  {
+    "id": "d3",
+    "source": "https://docs.python.org/3/library/sqlite3.html",
+    "text": "SQLite stores data in a local database file. Parameter substitution binds values to SQL placeholders."
+  },
+  {
+    "id": "d4",
+    "source": "https://docs.python.org/3/library/collections.html",
+    "text": "Counter counts hashable objects. deque supports appending and popping at both ends."
+  },
+  {
+    "id": "d5",
+    "source": "https://docs.python.org/3/library/venv.html",
+    "text": "venv creates isolated Python environments. Activation is optional."
+  },
+  {
+    "id": "d6",
+    "source": "https://docs.python.org/3/library/hashlib.html",
+    "text": "hashlib provides SHA-256 hashing. Hashing is not encryption."
+  }
+]

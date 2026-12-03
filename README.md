@@ -168,11 +168,11 @@ The revised checker improved development-set accuracy to 90%; [recorded output](
 
 ## Limits
 
-Small corpus; lexical retrieval and exact sentence matching are limited heuristics. Gold relevance labels are evaluation inputs, not available in ordinary production requests. The current dataset has no expected retrieval-miss cases. Optional semantic and hybrid evaluation is integrated but was executed successfully but underperformed the baseline. These results do not establish production performance.
+Small corpus; lexical retrieval and exact sentence matching are limited heuristics. Gold relevance labels are evaluation inputs, not available in ordinary production requests. The current dataset has no expected retrieval-miss cases. The initial semantic experiment underperformed the baseline; the revised checker improved the development-set score. These results do not establish production performance.
 
 ## Next steps
 
-Validate the integrated optional semantic mode, expand held-out evaluation coverage and compare retrieval quality and latency.
+A separate 20-case authored holdout with six new documentation summaries is now included. Run `python -m src.run --split heldout` and `python -m src.run --mode semantic --split heldout`. Its CI results, including retrieval quality and latency, must be reviewed separately before release. No independent third-party benchmark is claimed.
 
 ## Operational console
 

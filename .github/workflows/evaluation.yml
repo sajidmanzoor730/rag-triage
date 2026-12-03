@@ -20,6 +20,7 @@ jobs:
           assert len({r["id"] for r in rows})==30
           print("Correct:",sum(r["expected"]==r["predicted"] for r in rows))
           PY
+      - run: python -m src.run --split heldout
       - uses: actions/upload-artifact@v4
         with:
           name: python-baseline-results

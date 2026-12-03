@@ -20,7 +20,10 @@ jobs:
           python-version: '3.11'
       - run: pip install -r requirements-probe.txt
       - run: python -m src.run --mode semantic
+      - run: python -m src.run --mode semantic --split heldout
       - uses: actions/upload-artifact@v4
         with:
           name: semantic-evaluation
-          path: results/semantic/
+          path: |
+            results/semantic/
+            results/heldout/semantic/

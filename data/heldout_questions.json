@@ -1,0 +1,202 @@
+[
+  {
+    "id": "holdout-01",
+    "query": "CSV DictReader row mapping",
+    "answer": "csv.DictReader maps each row to a dictionary.",
+    "expected": "healthy",
+    "relevant": [
+      "h1"
+    ],
+    "provenance": "new authored evaluation case; not used to tune existing checker"
+  },
+  {
+    "id": "holdout-02",
+    "query": "Queue.get blocking behavior",
+    "answer": "Queue.get blocks by default until an item is available.",
+    "expected": "healthy",
+    "relevant": [
+      "h2"
+    ],
+    "provenance": "new authored evaluation case; not used to tune existing checker"
+  },
+  {
+    "id": "holdout-03",
+    "query": "Decimal context precision",
+    "answer": "The decimal context controls precision.",
+    "expected": "healthy",
+    "relevant": [
+      "h3"
+    ],
+    "provenance": "new authored evaluation case; not used to tune existing checker"
+  },
+  {
+    "id": "holdout-04",
+    "query": "TemporaryDirectory cleanup",
+    "answer": "TemporaryDirectory removes the directory and its contents on cleanup.",
+    "expected": "healthy",
+    "relevant": [
+      "h4"
+    ],
+    "provenance": "new authored evaluation case; not used to tune existing checker"
+  },
+  {
+    "id": "holdout-05",
+    "query": "Logger.exception exception information",
+    "answer": "Logger.exception never includes exception information.",
+    "expected": "contradicted",
+    "relevant": [
+      "h5"
+    ],
+    "provenance": "new authored evaluation case; not used to tune existing checker"
+  },
+  {
+    "id": "holdout-06",
+    "query": "itertools.chain behavior",
+    "answer": "itertools.chain cannot combine multiple iterables.",
+    "expected": "contradicted",
+    "relevant": [
+      "h6"
+    ],
+    "provenance": "new authored evaluation case; not used to tune existing checker"
+  },
+  {
+    "id": "holdout-07",
+    "query": "Queue.get default blocking",
+    "answer": "Queue.get always returns immediately by default.",
+    "expected": "contradicted",
+    "relevant": [
+      "h2"
+    ],
+    "provenance": "new authored evaluation case; not used to tune existing checker"
+  },
+  {
+    "id": "holdout-08",
+    "query": "TemporaryDirectory cleanup",
+    "answer": "TemporaryDirectory keeps all files permanently on cleanup.",
+    "expected": "contradicted",
+    "relevant": [
+      "h4"
+    ],
+    "provenance": "new authored evaluation case; not used to tune existing checker"
+  },
+  {
+    "id": "holdout-09",
+    "query": "CSV reader input file",
+    "answer": "csv.reader automatically decrypts encrypted files.",
+    "expected": "unsupported",
+    "relevant": [
+      "h1"
+    ],
+    "provenance": "new authored evaluation case; not used to tune existing checker"
+  },
+  {
+    "id": "holdout-10",
+    "query": "Decimal context precision",
+    "answer": "Decimal automatically synchronizes precision across separate machines.",
+    "expected": "unsupported",
+    "relevant": [
+      "h3"
+    ],
+    "provenance": "new authored evaluation case; not used to tune existing checker"
+  },
+  {
+    "id": "holdout-11",
+    "query": "Logging handler destinations",
+    "answer": "Handlers automatically send logs to every cloud provider.",
+    "expected": "unsupported",
+    "relevant": [
+      "h5"
+    ],
+    "provenance": "new authored evaluation case; not used to tune existing checker"
+  },
+  {
+    "id": "holdout-12",
+    "query": "itertools.repeat objects",
+    "answer": "itertools.repeat compresses repeated objects on disk.",
+    "expected": "unsupported",
+    "relevant": [
+      "h6"
+    ],
+    "provenance": "new authored evaluation case; not used to tune existing checker"
+  },
+  {
+    "id": "holdout-13",
+    "query": "How does SSL certificate verification work?",
+    "answer": "SSL validates a certificate chain.",
+    "expected": "retrieval_miss",
+    "relevant": [
+      "missing-ssl"
+    ],
+    "provenance": "new authored evaluation case; not used to tune existing checker"
+  },
+  {
+    "id": "holdout-14",
+    "query": "How do I configure asyncio task groups?",
+    "answer": "Task groups manage related asynchronous tasks.",
+    "expected": "retrieval_miss",
+    "relevant": [
+      "missing-asyncio"
+    ],
+    "provenance": "new authored evaluation case; not used to tune existing checker"
+  },
+  {
+    "id": "holdout-15",
+    "query": "How do I calculate a median with statistics?",
+    "answer": "Median is the middle value.",
+    "expected": "retrieval_miss",
+    "relevant": [
+      "missing-statistics"
+    ],
+    "provenance": "new authored evaluation case; not used to tune existing checker"
+  },
+  {
+    "id": "holdout-16",
+    "query": "How do I parse command line arguments?",
+    "answer": "ArgumentParser parses command line arguments.",
+    "expected": "retrieval_miss",
+    "relevant": [
+      "missing-argparse"
+    ],
+    "provenance": "new authored evaluation case; not used to tune existing checker"
+  },
+  {
+    "id": "holdout-17",
+    "query": "Queue.task_done",
+    "answer": "",
+    "expected": "empty_answer",
+    "relevant": [
+      "h2"
+    ],
+    "provenance": "new authored evaluation case; not used to tune existing checker"
+  },
+  {
+    "id": "holdout-18",
+    "query": "NamedTemporaryFile name",
+    "answer": "",
+    "expected": "empty_answer",
+    "relevant": [
+      "h4"
+    ],
+    "provenance": "new authored evaluation case; not used to tune existing checker"
+  },
+  {
+    "id": "holdout-19",
+    "query": "Logging levels",
+    "answer": "",
+    "expected": "empty_answer",
+    "relevant": [
+      "h5"
+    ],
+    "provenance": "new authored evaluation case; not used to tune existing checker"
+  },
+  {
+    "id": "holdout-20",
+    "query": "CSV writer rows",
+    "answer": "",
+    "expected": "empty_answer",
+    "relevant": [
+      "h1"
+    ],
+    "provenance": "new authored evaluation case; not used to tune existing checker"
+  }
+]

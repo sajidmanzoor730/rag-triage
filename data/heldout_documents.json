@@ -1,0 +1,32 @@
+[
+  {
+    "id": "h1",
+    "source": "https://docs.python.org/3/library/csv.html",
+    "text": "csv.DictReader maps each row to a dictionary. Files used with csv.reader should be opened with newline=''. csv.writer writes rows to a file-like object."
+  },
+  {
+    "id": "h2",
+    "source": "https://docs.python.org/3/library/queue.html",
+    "text": "Queue supports synchronized access by multiple threads. Queue.get blocks by default until an item is available. Queue.task_done indicates that a previously enqueued task is complete."
+  },
+  {
+    "id": "h3",
+    "source": "https://docs.python.org/3/library/decimal.html",
+    "text": "Decimal supports exact decimal arithmetic. Decimal constructed from a float preserves the exact binary floating-point value. The decimal context controls precision."
+  },
+  {
+    "id": "h4",
+    "source": "https://docs.python.org/3/library/tempfile.html",
+    "text": "TemporaryDirectory can be used as a context manager. TemporaryDirectory removes the directory and its contents on cleanup. NamedTemporaryFile has a visible name in the file system."
+  },
+  {
+    "id": "h5",
+    "source": "https://docs.python.org/3/library/logging.html",
+    "text": "Logging levels include DEBUG, INFO, WARNING, ERROR and CRITICAL. Logger.exception logs a message with exception information. Handlers send log records to destinations."
+  },
+  {
+    "id": "h6",
+    "source": "https://docs.python.org/3/library/itertools.html",
+    "text": "itertools.chain combines multiple iterables into a single iterator. itertools.islice returns selected items from an iterable. itertools.repeat repeats an object."
+  }
+]

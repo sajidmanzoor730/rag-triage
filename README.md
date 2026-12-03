@@ -1,22 +1,30 @@
-# RAG Triage
+# RAG Triage | AI Reliability Workbench
 
-Diagnostic workbench for a FAISS / Sentence Transformers help-center RAG pipeline. Separates retrieval failures from generation failures using ranked evidence, reproducible probes and incident records.
+Evidence-driven diagnostics for a FAISS / Sentence Transformers RAG target. Detect retrieval misses, invalid indices, pipeline errors, generation stubs and latency breaches; investigate and resolve incidents with an audit trail.
 
-## Run locally
+## Quick start
 ```sh
-pip install -r requirements.txt
-uvicorn triage.api:app --host 127.0.0.1 --port 8000
+docker compose up --build
 ```
-Open http://127.0.0.1:8000 for the dashboard or /docs for the API. For actual target probes, clone your existing help-center-rag repository locally and set TARGET_PATH to its directory before starting. The target is not modified. Only run trusted target code.
+Open http://127.0.0.1:8000. Select simulated evidence and run a fault from the laboratory. The dashboard includes retrieval quality, severity, lifecycle and latency charts. API documentation: /docs.
+
+## Actual target evaluation
+Clone your existing help-center-rag repository separately (requires access if private). The target is never modified.
+```sh
+pip install -r requirements-probe.txt
+python -m triage.probe --target ../help-center-rag --endpoint http://127.0.0.1:8000
+```
+Select measured evidence in the dashboard. The first run may download the embedding model. Only execute trusted local code. The three labeled queries match the original target corpus ordering; update labels if the corpus changes.
 
 ## Architecture
-Browser → FastAPI → diagnostic rules → SQLite incident store. Offline target adapter → FAISS and embedding model → retrieval traces → evaluation metrics.
+See [architecture](docs/architecture.md), [incident runbook](docs/runbook.md) and [security](SECURITY.md).
 
-## Scope
-The target currently returns a formatted context echo rather than a real Gemini answer. The adapter measures actual retrieval rankings and latency; it does not claim to measure LLM groundedness. Demo traces are explicitly simulated. No production benchmarks are claimed.
+## Testing
+```sh
+pip install -r requirements.txt
+python -m pytest -q
+```
+CI is configured to run unit and API tests. No benchmark or passing CI result is asserted here.
 
-## Evaluation
-`python -m triage.probe --target /path/to/help-center-rag` runs labeled probes against the actual target. First execution may download the embedding model. `pytest -q` runs deterministic unit tests without model downloads.
-
-## Security
-Local single-user workbench, not an authenticated multi-tenant service. Do not expose to the internet or submit customer data. No remote code fetching. Target execution is opt-in.
+## Limitations
+Local single-operator application with SQLite; not a public multi-tenant service. Source labels are caller-declared. Charts summarize the latest 200 records, latency the latest 30. The target returns a context echo, so answer groundedness is not measured. Authentication, distributed tracing, PostgreSQL and production load validation remain future work.

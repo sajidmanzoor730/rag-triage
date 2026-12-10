@@ -277,3 +277,7 @@ docker compose up --build
 Open http://127.0.0.1:8000 for the local incident dashboard. The public evaluation requires no private repository. An optional probe supports a separately supplied trusted local example target.
 
 [Architecture](docs/architecture.md) · [Runbook](docs/runbook.md) · [Security](SECURITY.md)
+
+## Investigating a regression
+
+Compare the retrieved source IDs and scores before comparing final verdicts. Keep baseline and semantic-mode results separate, and record the failing case ID so the diagnosis can be reproduced.

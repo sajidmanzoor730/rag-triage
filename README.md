@@ -281,3 +281,6 @@ Open http://127.0.0.1:8000 for the local incident dashboard. The public evaluati
 ## Investigating a regression
 
 Compare the retrieved source IDs and scores before comparing final verdicts. Keep baseline and semantic-mode results separate, and record the failing case ID so the diagnosis can be reproduced.
+
+<!-- Maintenance verification guidance -->
+**Verification checklist:** Evaluate retrieval misses separately from unsupported generation; record query, expected evidence and classification without including private documents.
